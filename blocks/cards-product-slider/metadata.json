@@ -1,0 +1,32 @@
+{
+  "variantName": "cards-product-slider",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Product slider of best-selling products: image (with Best Seller badge and brand logo), name, SKU, stock, price inc/ex VAT, View Product / Click & Collect button",
+  "contentPattern": "Dynamic list of look-alike items, each linking to a product detail page (and backed by the /badgelist/current-best-sellers list), shown in a horizontal slider with arrows: Cards with a slider presentation. Price and stock are live commerce data; keep image, name, SKU and product link authored, and treat price/stock as optional text (or let the block enrich them from commerce). product-recommendations was considered but needs a Commerce recommendation unit (recid/referenceKey) that does not exist for this hand-picked badge list.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.mpdonline.co.uk/",
+  "contentStructure": {
+    "baseBlock": "cards",
+    "source": "get_all_blocks_catalog: Cards",
+    "rows": [
+      {
+        "repeat": true,
+        "cells": [
+          "Product image (mandatory)",
+          "Product name as linked heading/strong text; SKU; optional stock and price paragraphs; CTA link 'View Product' to the product detail page"
+        ]
+      }
+    ],
+    "example": [
+      [
+        "<img alt=\"R-Tec-44 5W-30 C2/C3 Fully Synthetic 5 Ltr\">",
+        "<p><strong><a href=\"/product/car-parts-carp/r-tec-44-5w-30-c2-c3-fully-synthetic-5-ltr-kfo005/KFO005\">R-Tec-44 5W-30 C2/C3 Fully Synthetic 5 Ltr</a></strong></p><p>KFO005</p><p><a href=\"/product/car-parts-carp/r-tec-44-5w-30-c2-c3-fully-synthetic-5-ltr-kfo005/KFO005\">View Product</a></p>"
+      ]
+    ],
+    "notes": "4 products on the live page (KFO005, FAIFPFP1L, MAFUCVB2, LL22). Product names are not headings in the source; keep them as strong links. Best Seller badge and brand logo are decorative overlays (CSS/optional)."
+  },
+  "usage": "Use for horizontally scrolling product lists such as Current Best Sellers. One row per product: product image (first cell); body with name as a strong link, SKU, optional stock and price paragraphs and a final View Product link, which renders as a button.",
+  "reuseGuidance": "Reuse for hand-picked product lists. Price and stock are authored text; for live Commerce recommendations use product-recommendations."
+}

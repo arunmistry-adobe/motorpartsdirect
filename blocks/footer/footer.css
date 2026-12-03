@@ -1,73 +1,201 @@
+/* Footer — values measured from the source footer (footer.homepage-footer) */
 footer {
-    background-color: var(--color-neutral-100);
-    font: var(--type-body-2-default-font);
-    letter-spacing: var(--type-body-2-default-letter-spacing);
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
 }
 
-footer .footer > div {
-    margin: auto;
-    max-width: 1200px;
-    padding: 40px 24px 24px;
+.footer {
+  --footer-band-bg: #cb1f17;
+  --footer-band-bg-dark: #b41c15;
+  --footer-badge-hover-bg: #bd1d16;
+  --footer-text: var(--color-mpd-white, #fff);
+  --footer-icon-hover: var(--color-mpd-navy, #012169);
+
+  color: var(--footer-text);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m, 14.4px);
+  line-height: var(--body-line-height, 1.4286);
 }
 
-footer .footer p {
-    margin: 0;
+.footer .footer-band {
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--footer-band-bg-dark);
 }
 
-.storeview-switcher-button {
-    background: transparent;
-    padding-left: 0;
+.footer .footer-band-links {
+  padding: 25px 0;
+  background-color: var(--footer-band-bg);
 }
 
-.storeview-modal-storeview-title {
-    margin-bottom: var(--spacing-xxbig);
-    padding-inline-start: var(--spacing-xbig);
+.footer .footer-band-legal {
+  padding: 15px 0;
 }
 
-.modal .close-button {
-    top: 40px !important;
-    right: 40px !important;
+.footer .footer-container {
+  box-sizing: border-box;
+  max-width: var(--content-max-width, 1320px);
+  margin: 0 auto;
+  padding: 0 12px;
 }
 
-.storeview-single-store {
-    list-style-type: none;
+.footer p,
+.footer ul {
+  margin: 0;
 }
 
-.storeview-selection .storeview-multiple-stores {
-    list-style-image: url("../../icons/chevron-right.svg");
-    list-style-position: inside;
+.footer h4 {
+  margin: 0 0 5px;
+  color: var(--footer-text);
+  font-size: 17.6px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.storeview-selection > li {
-    margin-bottom: var(--spacing-small);
+/* link band — mobile first: columns stack full width */
+.footer .footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
 }
 
-.storeview-multiple-stores > ul {
-    position: relative;
-    width: 100%;
+.footer .footer-column {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin: 0 0 15px;
+  padding: 0 15px;
 }
 
-.storeview-multiple-stores > ul > li {
-    list-style: none;
-    display: none;
+.footer .footer-column ul {
+  padding: 0;
+  list-style: none;
 }
 
-.storeview-multiple-stores[aria-expanded="true"] {
-    list-style-image: url("../../icons/chevron-down.svg");
+.footer .footer-band a,
+.footer .footer-band a:hover {
+  color: var(--footer-text);
+  text-decoration: none;
 }
 
-.storeview-multiple-stores[aria-expanded="true"] > ul {
-    padding-left: 0;
+/* WCAG 2.2 target size: give each footer link at least a 24px-tall tap area */
+.footer .footer-band .footer-column li a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
 }
 
-.storeview-multiple-stores[aria-expanded="true"] > ul > li {
-    display: block;
-    list-style-type: none;
-    margin-bottom: var(--spacing-small);
+.footer .footer-aside {
+  box-sizing: border-box;
+  min-width: 265px;
+  margin: 15px 0 0 auto;
+  padding: 0 30px;
 }
 
+.footer .footer-band a.footer-badge {
+  display: block;
+  padding: 10px 20px 1px;
+  background-color: var(--footer-band-bg);
+  text-align: center;
+  transition: background-color 0.1s ease-in-out;
+}
+
+.footer .footer-band a.footer-badge:hover {
+  background-color: var(--footer-badge-hover-bg);
+}
+
+.footer .footer-badge img {
+  display: block;
+  width: 176px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+/* social band */
+.footer .footer-social h4 {
+  margin: 0 0 8px;
+  font-size: calc(20.4px + 0.3vw);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.footer .footer-social-icons {
+  font-size: 20px;
+  line-height: 1.4286;
+}
+
+.footer .footer-social-link .footer-icon,
+.footer .footer-social-link img {
+  display: inline-block;
+  width: 17.5px;
+  height: 20px;
+  vertical-align: -3px;
+}
+
+.footer .footer-social-link .footer-icon {
+  background-color: currentcolor;
+  mask: var(--footer-icon-url) center / contain no-repeat;
+}
+
+/* WCAG 2.2 target size: 24px tap area around each icon (icon itself stays 17.5×20) */
+.footer .footer-band a.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.footer .footer-band a.footer-social-link:hover {
+  color: var(--footer-icon-hover);
+}
+
+/* legal band */
+.footer .footer-legal {
+  font-size: 12px;
+  line-height: 1.4286;
+}
+
+.footer .footer-legal p {
+  display: inline;
+}
+
+/* tablet: two link columns per row */
+@media (min-width: 600px) {
+  .footer .footer-column {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+/* small desktop: wider gutters, ~4 columns per row */
 @media (min-width: 900px) {
-    footer .footer > div {
-        padding: 40px 32px 24px;
-    }
+  .footer .footer-columns {
+    margin: 0 -30px;
+  }
+
+  .footer .footer-column {
+    flex-basis: 27%;
+    max-width: 27%;
+    padding: 0 30px;
+  }
+}
+
+/* desktop: auto-width columns, badge inline at the row end */
+@media (min-width: 1200px) {
+  .footer .footer-column {
+    flex: 0 1 auto;
+    max-width: 225px;
+  }
+
+  .footer .footer-aside {
+    margin-top: 0;
+  }
+
+  .footer .footer-social h4 {
+    font-size: 24px;
+  }
 }

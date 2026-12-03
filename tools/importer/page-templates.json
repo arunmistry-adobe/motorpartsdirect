@@ -1,0 +1,83 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.mpdonline.co.uk/"
+      ],
+      "representativeUrl": "https://www.mpdonline.co.uk/",
+      "description": "MPD Online home page: vehicle search with promo banner slider, careers banner, best-seller product slider",
+      "blocks": [
+        {
+          "name": "widget-vehicle-search",
+          "instances": [
+            ".vrm-and-banner .vrm-inner",
+            ".vrm-inner"
+          ]
+        },
+        {
+          "name": "carousel-banner",
+          "instances": [
+            ".panels-right .banner-container",
+            ".banner-container"
+          ]
+        },
+        {
+          "name": "cards-product-slider",
+          "instances": [
+            ".product-swiper.promoted-badge-unique-1",
+            ".best-sellers-container .product-swiper"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Vehicle search and promo banner",
+          "selector": [
+            ".site-index > .vrm-backdrop",
+            ".vrm-backdrop"
+          ],
+          "style": "split",
+          "blocks": [
+            "widget-vehicle-search",
+            "carousel-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Careers banner",
+          "selector": [
+            ".site-index > .container:has(> .homepage-page-element)",
+            "body > div.site-index > div.container:nth-of-type(4)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".homepage-page-element"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Current Best Sellers",
+          "selector": [
+            ".site-index > .best-sellers-container",
+            ".best-sellers-container"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-product-slider"
+          ],
+          "defaultContent": [
+            "h3.best-sellers-header"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

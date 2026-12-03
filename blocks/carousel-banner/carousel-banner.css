@@ -1,0 +1,99 @@
+/* carousel-banner: values from source .panels-right .banner-container (slick slider) */
+.carousel-banner {
+  position: relative;
+}
+
+.carousel-banner .carousel-banner-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-banner .carousel-banner-slides {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: scroll hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-banner .carousel-banner-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* source .banner-items-element { margin: 0 0 30px } */
+.carousel-banner .carousel-banner-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0 0 30px;
+  scroll-snap-align: start;
+}
+
+.carousel-banner .carousel-banner-slide-image,
+.carousel-banner .carousel-banner-slide-image a,
+.carousel-banner .carousel-banner-slide-image picture {
+  display: block;
+  line-height: 0;
+}
+
+.carousel-banner .carousel-banner-slide-image p {
+  margin: 0;
+}
+
+/* source .banner-items-element img { display: block; object-fit: cover; width: 100% } */
+.carousel-banner .carousel-banner-slide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.carousel-banner .carousel-banner-slide-content {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--spacing-small);
+}
+
+/* arrows: source a.swiper-left / a.swiper-right */
+.carousel-banner .carousel-banner-navigation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.carousel-banner .carousel-banner-navigation button {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: block;
+  width: 33px;
+  height: 33px;
+  margin: -15px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.carousel-banner .carousel-banner-navigation .carousel-banner-prev {
+  left: 0;
+  background-image: url('./banner-left-arrow.png');
+}
+
+.carousel-banner .carousel-banner-navigation .carousel-banner-next {
+  right: 0;
+  background-image: url('./banner-right-arrow.png');
+}
+
+.carousel-banner .carousel-banner-navigation button:focus-visible {
+  outline: 2px solid var(--color-mpd-white);
+  outline-offset: -2px;
+}
