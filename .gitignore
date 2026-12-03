@@ -19,3 +19,4 @@ scripts/__dropins__/**/*.map
 .scout/
 migration-work/navigation-validation/
 migration-work/footer-validation/
+migration-work/commerce-validation/
