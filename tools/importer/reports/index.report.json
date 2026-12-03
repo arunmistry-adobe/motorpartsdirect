@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.mpdonline.co.uk/",
+  "path": "index",
+  "timestamp": "2026-12-03T14:34:35.983Z",
+  "title": "Home - Motor Parts Direct",
+  "template": "home",
+  "blocks": [
+    "widget-vehicle-search",
+    "carousel-banner",
+    "cards-product-slider"
+  ],
+  "importScript": "4ef5d9c9feeb"
+}

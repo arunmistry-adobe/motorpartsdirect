@@ -1,26 +1,134 @@
-import { getRootPath, isMultistore } from '@dropins/tools/lib/aem/configs.js';
-// Dropin Components
-import {
-  Button,
-  provider as UI,
-} from '@dropins/tools/components.js';
+/**
+ * Fetches the footer fragment. Metadata-independent dual fetch:
+ * /content first (local preview), then the site root (DA/EDS production).
+ * @returns {Promise<HTMLElement|null>} container holding the fragment sections
+ */
+async function fetchFooterFragment() {
+  let resp = await fetch('/content/footer.plain.html');
+  if (!resp.ok) resp = await fetch('/footer.plain.html');
+  if (!resp.ok) return null;
+  const container = document.createElement('div');
+  container.innerHTML = await resp.text();
+  // relative image paths in the fragment are relative to the fragment itself
+  const base = resp.url || window.location.href;
+  container.querySelectorAll('img[src]').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (src && !/^(https?:|data:|\/)/i.test(src)) {
+      img.setAttribute('src', new URL(src, base).pathname);
+    }
+  });
+  return container;
+}
 
-// Block-level
-import createModal from '../modal/modal.js';
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
+function el(tag, className, children = []) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  children.filter(Boolean).forEach((child) => node.append(child));
+  return node;
+}
 
 /**
- * Toggles all storeSelector sections
- * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
+ * Opens external / new-tab links safely.
+ * @param {Element} root
  */
-function toggleStoreDropdown(sections, expanded = false) {
-  sections
-    .querySelectorAll('.storeview-modal .default-content-wrapper > ul > li')
-    .forEach((section) => {
-      section.setAttribute('aria-expanded', expanded);
-    });
+function decorateLinks(root) {
+  root.querySelectorAll('a[target="_blank"]').forEach((a) => {
+    const rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    a.setAttribute('rel', [...rel].join(' '));
+  });
+}
+
+/**
+ * True when a link contains only an image (icon or badge link).
+ * @param {Element} a
+ */
+function isImageLink(a) {
+  return !!a.querySelector('img') && !a.textContent.trim();
+}
+
+/**
+ * Classifies a fragment section by its content.
+ * @param {Element} section
+ * @returns {'links'|'social'|'legal'}
+ */
+function classifySection(section) {
+  if (section.querySelector('ul a')) return 'links';
+  const links = [...section.querySelectorAll('a')];
+  if (links.length && links.every(isImageLink)) return 'social';
+  return 'legal';
+}
+
+/**
+ * Groups each heading with the list that follows it into a column; any
+ * remaining content (e.g. a badge paragraph) goes into an aside.
+ * @param {Element} section
+ */
+function buildLinkColumns(section) {
+  const columns = el('div', 'footer-columns');
+  const aside = el('div', 'footer-aside');
+  let column = null;
+  [...section.children].forEach((child) => {
+    if (/^H[1-6]$/.test(child.tagName)) {
+      column = el('div', 'footer-column', [child]);
+      columns.append(column);
+    } else if (child.tagName === 'UL' && column) {
+      column.append(child);
+      column = null;
+    } else if (child.tagName === 'UL') {
+      columns.append(el('div', 'footer-column', [child]));
+    } else {
+      column = null;
+      aside.append(child);
+    }
+  });
+  aside.querySelectorAll('a').forEach((a) => {
+    if (isImageLink(a)) a.classList.add('footer-badge');
+  });
+  if (aside.children.length) columns.append(aside);
+  return columns;
+}
+
+/**
+ * Renders SVG icon images as CSS-masked glyphs (like an icon font) so the icon
+ * follows currentColor (hover color changes). The icon URL and label come from
+ * the fragment's <img>.
+ * @param {Element} root
+ */
+function maskSvgIcons(root) {
+  root.querySelectorAll('a img[src$=".svg"]').forEach((img) => {
+    const icon = el('span', 'footer-icon');
+    icon.style.setProperty('--footer-icon-url', `url("${img.getAttribute('src')}")`);
+    icon.setAttribute('role', 'img');
+    icon.setAttribute('aria-label', img.alt || '');
+    img.replaceWith(icon);
+  });
+}
+
+/**
+ * Builds the social band: heading + row of icon links.
+ * @param {Element} section
+ */
+function buildSocial(section) {
+  section.querySelectorAll('a').forEach((a) => {
+    a.classList.add('footer-social-link');
+    if (!a.getAttribute('aria-label')) {
+      const label = a.getAttribute('title') || a.querySelector('img')?.alt;
+      if (label) a.setAttribute('aria-label', label);
+    }
+  });
+  const icons = section.querySelector('a')?.closest('p');
+  if (icons) icons.classList.add('footer-social-icons');
+  maskSvgIcons(section);
+  return el('div', 'footer-social', [...section.children]);
+}
+
+/**
+ * Builds the legal / copyright band.
+ * @param {Element} section
+ */
+function buildLegal(section) {
+  return el('div', 'footer-legal', [...section.children]);
 }
 
 /**
@@ -28,145 +136,21 @@ function toggleStoreDropdown(sections, expanded = false) {
  * @param {Element} block The footer block element
  */
 export default async function decorate(block) {
-  const root = getRootPath();
-  // Load Footer as Fragment
-  const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
-  const fragment = await loadFragment(footerPath);
-
-  // decorate footer DOM
+  const fragment = await fetchFooterFragment();
   block.textContent = '';
-  const footer = document.createElement('div');
+  if (!fragment) return;
 
-  // Footer content - Store Switcher
-  if (isMultistore()) {
-    footer.innerHTML = `
-      <div class="storeview-switcher-button"></div>
-    `;
+  const sections = [...fragment.children].filter((s) => s.tagName === 'DIV');
+  const bands = sections.map((section) => {
+    const kind = classifySection(section);
+    let inner;
+    if (kind === 'links') inner = buildLinkColumns(section);
+    else if (kind === 'social') inner = buildSocial(section);
+    else inner = buildLegal(section);
+    return el('div', `footer-band footer-band-${kind}`, [el('div', 'footer-container', [inner])]);
+  });
 
-    // Container and component refs
-    let modal;
-
-    // Modal Actions
-    const showModal = async (content) => {
-      modal = await createModal([content]);
-      modal.showModal();
-    };
-
-    // Rendering the Store Switcher Modal Content
-    const $storeSwitcherBtn = footer.querySelector(
-      '.storeview-switcher-button',
-    );
-
-    // Store Switcher Modal Content
-    const storeSwitcherPath = '/store-switcher';
-    let fragmentStoreView;
-
-    try {
-      fragmentStoreView = await loadFragment(storeSwitcherPath);
-      if (!fragmentStoreView) throw new Error(`Footer does not render due to Store Switcher fragment (${storeSwitcherPath}) not found`);
-    } catch (error) {
-      console.error('Error loading store switcher fragment:', error);
-      return;
-    }
-
-    // Store Switcher Modal Content
-    const storeSwitcher = document.createElement('div');
-
-    // Return Storename from stores-switcher
-    const selected = [...fragmentStoreView.querySelectorAll('a')].find((a) => {
-      const url = new URL(a.href);
-      return url.pathname.startsWith(root);
-    });
-
-    storeSwitcher.id = 'storeview-modal';
-    while (fragmentStoreView.firstElementChild) {
-      storeSwitcher.append(fragmentStoreView.firstElementChild);
-    }
-
-    // create classes for storeview modal sections
-    const classes = ['storeview-title', 'storeview-list'];
-    classes.forEach((c, i) => {
-      const section = storeSwitcher.children[i];
-      if (section) section.classList.add(`storeview-modal-${c}`);
-    });
-
-    // Store Switcher Modal Content - Store View Title
-    const storeViewTitle = storeSwitcher.querySelector('.storeview-modal-storeview-title');
-    const title = storeViewTitle.querySelector('h3');
-    if (title) {
-      title.className = '';
-      title.closest('h3').classList.add('storeview-modal-storeview-title');
-      title.setAttribute('tabindex', '0');
-    }
-
-    // Storeview List
-    const storeViewList = storeSwitcher.querySelector('.storeview-modal-storeview-list');
-
-    if (storeViewList && storeViewList.children.length) {
-      // Add storeview-selection class to parent UL
-      storeViewList
-        .querySelectorAll(':scope .default-content-wrapper > ul')
-        .forEach((storeView) => {
-          if (storeView.querySelector('ul')) storeView.classList.add('storeview-selection');
-        });
-
-      // if multiple stores exist per region, add class storeviews and click events for accordion
-      storeViewList.querySelectorAll('.default-content-wrapper > ul > li > ul').forEach((storeRegion) => {
-        if (storeRegion.children.length > 1) {
-          if (storeRegion.querySelector('ul')) storeRegion.classList.add('storeviews');
-
-          // Accessiblity: addeventlistener for 'click' and keyboard event and tab indexes
-          storeViewList.querySelectorAll(':scope li').forEach((storeView) => {
-            const link = storeView.closest('a');
-            if (link) link.setAttribute('tabindex', '0');
-            storeView.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                const expanded = storeView.getAttribute('aria-expanded') === 'true';
-                toggleStoreDropdown(storeViewList);
-                storeView.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-              }
-            });
-            storeView.addEventListener('click', () => {
-              const expanded = storeView.getAttribute('aria-expanded') === 'true';
-              toggleStoreDropdown(storeViewList);
-              storeView.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-            });
-          });
-        }
-      });
-
-      // If only one storeview link in region, convert parent UL into the li and remove the child UL
-      storeViewList.querySelectorAll('.default-content-wrapper > ul > li > ul').forEach((storeRegion) => {
-        const li = storeRegion.closest('li');
-
-        if (storeRegion.children.length <= 1) {
-          li.classList.add('storeview-single-store');
-          const ulParent = li.closest('ul');
-          const replacedChild = (storeRegion.firstElementChild);
-          replacedChild.className = 'storeview-single-store';
-
-          ulParent.replaceChild(replacedChild, li);
-          ulParent.setAttribute('tabindex', '0');
-        } else {
-          li.classList.add('storeview-multiple-stores');
-          li.setAttribute('tabindex', '0');
-        }
-      });
-
-      UI.render(Button, {
-        children: `${selected.text}`,
-        'data-testid': 'storeview-switcher-button',
-        className: 'storeview-switcher-button',
-        size: 'medium',
-        variant: 'teritary',
-        onClick: () => {
-          showModal(storeSwitcher);
-        },
-      })($storeSwitcherBtn);
-    }
-  }
-  while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
-
-  block.append(footer);
+  const nav = el('div', 'footer-inner', bands);
+  decorateLinks(nav);
+  block.append(nav);
 }

@@ -1,0 +1,24 @@
+{
+  "variantName": "widget-vehicle-search",
+  "baseBlock": "widget",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Search By Car: UK registration lookup (reg plate input + Go) and manual Make/Model/Sub Model/Engine/Year/Fuel cascading selects with 'Find my car'",
+  "contentPattern": "Interactive application form with cascading selects backed by vehicle lookup data; an author cannot type it. The project's widget block loads standalone HTML/CSS/JS from /widgets/, which suits this app-like component.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.mpdonline.co.uk/",
+  "contentStructure": {
+    "baseBlock": "widget",
+    "source": "blocks/widget/README.md",
+    "rows": [
+      {
+        "cells": [
+          "Link to the widget HTML, e.g. /widgets/vehicle-search.html (query params become data attributes, e.g. ?heading=Search%20By%20Car)"
+        ]
+      }
+    ],
+    "notes": "Widget files (/widgets/vehicle-search.{html,css,js}) render the reg-plate form and the Make/Model/Sub Model/Engine/Year/Fuel selects."
+  },
+  "usage": "Use for the homepage Search By Car panel: UK reg-plate lookup plus manual Make/Model/Sub Model/Engine/Year/Fuel cascading selects. Author a single cell with a link such as /widgets/vehicle-search.html; query params configure it: heading, data (JSON sheet with columns make, model, submodel, engine, year, fuel), regaction and findaction (submit paths, default /vehicle-search).",
+  "reuseGuidance": "Reuse wherever a vehicle finder is needed. Without a data sheet the Make select falls back to the built-in list of makes from the source site and the later selects stay disabled; point data at a vehicle sheet to enable the cascade."
+}

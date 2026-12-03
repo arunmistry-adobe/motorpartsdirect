@@ -1,0 +1,44 @@
+{
+  "variantName": "carousel-banner",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Promo banner slider with 4 linked image slides (Buy Batteries At MPD, Winter Car Care, Wiper Blades, Motor oil) and prev/next arrows",
+  "contentPattern": "Rotating slider with navigation arrows: an interactive component. Slides are image-only with the promo text baked into the image, each wrapped in a link.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.mpdonline.co.uk/",
+  "contentStructure": {
+    "baseBlock": "carousel",
+    "source": "get_all_blocks_catalog: Carousel",
+    "rows": [
+      {
+        "repeat": true,
+        "cells": [
+          "Image (mandatory), wrapped in the slide link",
+          "Text (optional; empty here: banner text is in the image)"
+        ]
+      }
+    ],
+    "example": [
+      [
+        "<a href=\"/brandlist/gs-yuasa-0/car-batteries-bats-el\"><img alt=\"Buy Batteries At MPD\"></a>",
+        ""
+      ],
+      [
+        "<a href=\"/catalogue/winter-cc6\"><img alt=\"Winter Car Care\"></a>",
+        ""
+      ],
+      [
+        "<a href=\"/catalogue/wipers-wi\"><img alt=\"Wiper Blades\"></a>",
+        ""
+      ],
+      [
+        "<a href=\"/catalogue/lubricants-fluids-lu\"><img alt=\"Motor oil\"></a>",
+        ""
+      ]
+    ],
+    "notes": "Skip slick-cloned slides; 4 unique slides."
+  },
+  "usage": "Use for promo banner sliders where each slide is a linked image with the message baked into the artwork. One row per slide: image wrapped in a link (first cell), optional text (second cell). Prev/next arrows and 6s autoplay (paused on hover/focus, off for reduced motion).",
+  "reuseGuidance": "Reuse for any image-only rotating banner. For text-overlay hero sliders use the base carousel block instead."
+}

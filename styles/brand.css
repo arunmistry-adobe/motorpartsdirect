@@ -1,0 +1,77 @@
+/*
+ * Brand tokens for Motor Parts Direct (https://www.mpdonline.co.uk/).
+ * Values extracted from source computed styles (see migration-work/brand.json).
+ */
+
+:root {
+  /* palette */
+  --color-mpd-red: #e2231a;
+  --color-mpd-red-hover: #ea4d45;
+  --color-mpd-navy: #012169;
+  --color-mpd-navy-hover: #01319c;
+  --color-mpd-text: #212529;
+  --color-mpd-heading: #333;
+  --color-mpd-muted: #595959;
+  --color-mpd-white: #fff;
+
+  /* site-level colors */
+  --background-color: var(--color-mpd-white);
+  --text-color: var(--color-mpd-text);
+  --heading-color: var(--color-mpd-heading);
+  --link-color: var(--color-mpd-red);
+  --link-hover-color: var(--color-mpd-red);
+  --light-color: #e8e8e8;
+  --dark-color: var(--color-mpd-heading);
+
+  /* fonts: source self-hosts Open Sans (regular / semi bold / bold) */
+  --body-font-family: 'Open Sans', open-sans-fallback, sans-serif;
+  --heading-font-family: 'Open Sans', open-sans-fallback, sans-serif;
+  --fixed-font-family: menlo, consolas, 'Liberation Mono', monospace;
+  --body-font-weight: 400;
+  --semibold-font-weight: 600;
+  --heading-font-weight: 700;
+
+  /* body sizes */
+  --body-font-size-m: 14.4px;
+  --body-font-size-s: 13px;
+  --body-font-size-xs: 11px;
+  --body-line-height: 1.4286;
+
+  /* heading sizes (mobile first) */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 22px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 15px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 14.4px;
+  --heading-line-height: 1.2;
+  --heading-margin-bottom: 15px;
+
+  /* layout */
+  --content-max-width: 1320px;
+  --content-padding: 12px;
+  --section-spacing: 25px;
+  --source-nav-height: 50px;
+  --split-aside-width: 385px;
+  --split-gap: 10px;
+
+  /* buttons */
+  --button-font-family: var(--heading-font-family);
+  --button-font-weight: 700;
+  --button-font-size: 15px;
+  --button-line-height: 1.5;
+  --button-padding: 6px 12px;
+  --button-radius: 4px;
+  --button-transition: 0.2s ease-in-out;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --heading-font-size-xxl: 32px;
+    --heading-font-size-xl: 24px;
+    --heading-font-size-l: 24px;
+    --heading-font-size-m: 15px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 14.4px;
+  }
+}
