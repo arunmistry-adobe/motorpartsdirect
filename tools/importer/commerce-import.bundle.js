@@ -27,8 +27,10 @@ var CustomImportScript = (() => {
   var SKU_FIELD_NAME = "defaultSku";
   var SKU_FIELD_TYPE = "text";
   var PRODUCT_PAGE_MODEL = "per-url";
+  var USE_PRODUCT_LINK_PATH = true;
   var USES_URL_KEY_LOOKUP = false;
   var STORE_ROOT = "";
+  var sanitizeName = (name) => name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   var clean = (text) => (text || "").replace(/\s+/g, " ").trim();
   function isProductType(type) {
     if (Array.isArray(type)) return type.some((t) => String(t).toLowerCase() === "product");
@@ -143,10 +145,13 @@ var CustomImportScript = (() => {
       main.append(metadataSection);
       const slugParts = sourcePath.split("/").filter(Boolean);
       const productsIdx = slugParts.indexOf("products");
-      const urlKey = productsIdx !== -1 && slugParts[productsIdx + 1] ? slugParts[productsIdx + 1] : slugParts[slugParts.length - 1];
-      const sanitizedSku = pageSku.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const hybridPath = USES_URL_KEY_LOOKUP ? `${STORE_ROOT}/products/${urlKey}` : `${STORE_ROOT}/products/${urlKey}/${sanitizedSku}`;
-      const rawPath = PRODUCT_PAGE_MODEL === "hybrid" ? hybridPath : sourcePath;
+      let urlKey;
+      if (productsIdx !== -1 && slugParts[productsIdx + 1]) urlKey = slugParts[productsIdx + 1];
+      else if (slugParts.length >= 2) urlKey = slugParts[slugParts.length - 2];
+      else urlKey = slugParts[slugParts.length - 1];
+      const productLinkPath = USES_URL_KEY_LOOKUP ? `${STORE_ROOT}/products/${sanitizeName(urlKey)}` : `${STORE_ROOT}/products/${sanitizeName(urlKey)}/${sanitizeName(pageSku)}`;
+      const usesProductLink = PRODUCT_PAGE_MODEL === "hybrid" || USE_PRODUCT_LINK_PATH;
+      const rawPath = usesProductLink ? productLinkPath : sourcePath;
       return [{
         element: main,
         path: WebImporter.FileUtils.sanitizePath(rawPath),

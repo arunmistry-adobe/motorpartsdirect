@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "motorpartsdirect": {
+      "previewOrg": "arunmistry-adobe",
+      "previewSite": "motorpartsdirect",
+      "contentHostUrl": "https://content.da.live/arunmistry-adobe/motorpartsdirect/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

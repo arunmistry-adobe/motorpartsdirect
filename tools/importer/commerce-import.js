@@ -29,10 +29,18 @@ const SELECTED_PDP_BLOCK = 'product-details';
 const SKU_FIELD_NAME = 'defaultSku';
 const SKU_FIELD_TYPE = 'text';
 
-// Path model (Step 0.5). per-url: write at the sanitized source path.
+// Path model (Step 0.5). per-url: one page per product, written at the storefront's
+// getProductLink() path (/products/<url-key>/<sku>, see scripts/commerce.js) so PLP, cart,
+// search and recommendation links resolve to it.
 const PRODUCT_PAGE_MODEL = 'per-url'; // set to 'hybrid' for hybrid exception imports
+const USE_PRODUCT_LINK_PATH = true; // false = keep the MPD source path (/product/...)
 const USES_URL_KEY_LOOKUP = false; // true once getProductLink() + async url_key lookup are enabled
 const STORE_ROOT = ''; // config.json has no store root (single-root storefront)
+
+// Same rule as sanitizeName() in scripts/commerce.js.
+const sanitizeName = (name) => name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
 
 const clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
 
@@ -183,18 +191,20 @@ export default {
     metadataSection.append(WebImporter.DOMUtils.createTable(metadataRows, document));
     main.append(metadataSection);
 
-    // Path: per-url keeps the source path (sanitizePath lowercases, e.g. .../ll22).
+    // Path: the getProductLink() path. The url key is the product slug in the MPD URL
+    // (/product/<category>/<slug>/<SKU>), the same url_key tools/commerce-catalog gives the
+    // product in Commerce; a source URL already under /products/<url-key>/ uses that segment.
     const slugParts = sourcePath.split('/').filter(Boolean);
     const productsIdx = slugParts.indexOf('products');
-    const urlKey = productsIdx !== -1 && slugParts[productsIdx + 1]
-      ? slugParts[productsIdx + 1]
-      : slugParts[slugParts.length - 1];
-    const sanitizedSku = pageSku.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const hybridPath = USES_URL_KEY_LOOKUP
-      ? `${STORE_ROOT}/products/${urlKey}`
-      : `${STORE_ROOT}/products/${urlKey}/${sanitizedSku}`;
-    const rawPath = PRODUCT_PAGE_MODEL === 'hybrid' ? hybridPath : sourcePath;
+    let urlKey;
+    if (productsIdx !== -1 && slugParts[productsIdx + 1]) urlKey = slugParts[productsIdx + 1];
+    else if (slugParts.length >= 2) urlKey = slugParts[slugParts.length - 2];
+    else urlKey = slugParts[slugParts.length - 1];
+    const productLinkPath = USES_URL_KEY_LOOKUP
+      ? `${STORE_ROOT}/products/${sanitizeName(urlKey)}`
+      : `${STORE_ROOT}/products/${sanitizeName(urlKey)}/${sanitizeName(pageSku)}`;
+    const usesProductLink = PRODUCT_PAGE_MODEL === 'hybrid' || USE_PRODUCT_LINK_PATH;
+    const rawPath = usesProductLink ? productLinkPath : sourcePath;
 
     return [{
       element: main,
