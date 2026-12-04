@@ -16,3 +16,4 @@ plugins/experimentation/documentation/images/*
 sync-block-collection.sh
 catalog/
 tools/importer/
+tools/commerce-catalog/

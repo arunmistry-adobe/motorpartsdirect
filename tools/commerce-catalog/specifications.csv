@@ -1,0 +1,1326 @@
+sku,attribute,value,source
+GSSMF027,Voltage (V),12,source spec table
+GSSMF027,Capacity 20hr (Ah),62,source spec table
+GSSMF027,"Cold cranking (CCA, EN) A",540,source spec table
+GSSMF027,Length (mm),243,source spec table
+GSSMF027,Width (mm),175,source spec table
+GSSMF027,Height (mm),190,source spec table
+GSSMF027,Case / size code,L2 DIN,source spec table
+GSSMF027,Terminal type,T1,source spec table
+GSSMF027,Layout code,0,source spec table
+GSSMF027,Positive terminal side*,Right,source spec table
+GSSMF027,Hold-down,B13/B14,source spec table
+GSSMF027,Plate technology,Ca/Ca,source spec table
+GSSMF027,Separator,PE,source spec table
+GSSMF027,Lid type,SMF,source spec table
+GSSMF027,End venting,Yes,source spec table
+GSSMF027,Handles,Yes,source spec table
+GSSMF027,Flame arrestor,Yes,source spec table
+GSSMF027,Recommended charge rate (A),4,source spec table
+GSSMF027,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF027,VDA roll-over test,No,source spec table
+GSSMF027,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF027,Engine starts (series claim),40000,source spec table
+GSSMF096,Voltage (V),12,source spec table
+GSSMF096,Capacity 20hr (Ah),75,source spec table
+GSSMF096,"Cold cranking (CCA, EN) A",700,source spec table
+GSSMF096,Length (mm),278,source spec table
+GSSMF096,Width (mm),175,source spec table
+GSSMF096,Height (mm),190,source spec table
+GSSMF096,Case / size code,L3 DIN,source spec table
+GSSMF096,Terminal type,T1,source spec table
+GSSMF096,Layout code,0,source spec table
+GSSMF096,Positive terminal side*,Right,source spec table
+GSSMF096,Hold-down,B13,source spec table
+GSSMF096,Plate technology,Ca/Ca,source spec table
+GSSMF096,Separator,PE,source spec table
+GSSMF096,Lid type,SMF,source spec table
+GSSMF096,End venting,Yes,source spec table
+GSSMF096,Handles,Yes,source spec table
+GSSMF096,Flame arrestor,Yes,source spec table
+GSSMF096,Recommended charge rate (A),5,source spec table
+GSSMF096,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF096,VDA roll-over test,No,source spec table
+GSSMF096,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF096,Engine starts (series claim),40000,source spec table
+GSSMF012,Voltage (V),12,source spec table
+GSSMF012,Capacity 20hr (Ah),52,source spec table
+GSSMF012,"Cold cranking (CCA, EN) A",460,source spec table
+GSSMF012,Length (mm),207,source spec table
+GSSMF012,Width (mm),175,source spec table
+GSSMF012,Height (mm),190,source spec table
+GSSMF012,Case / size code,L1 DIN,source spec table
+GSSMF012,Terminal type,T1,source spec table
+GSSMF012,Layout code,0,source spec table
+GSSMF012,Positive terminal side*,Right,source spec table
+GSSMF012,Hold-down,B13,source spec table
+GSSMF012,Plate technology,Ca/Ca,source spec table
+GSSMF012,Separator,PE,source spec table
+GSSMF012,Lid type,SMF,source spec table
+GSSMF012,End venting,Yes,source spec table
+GSSMF012,Handles,Yes,source spec table
+GSSMF012,Flame arrestor,Yes,source spec table
+GSSMF012,Recommended charge rate (A),4,source spec table
+GSSMF012,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF012,VDA roll-over test,No,source spec table
+GSSMF012,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF012,Engine starts (series claim),40000,source spec table
+GSSMF063,Voltage (V),12,source spec table
+GSSMF063,Capacity 20hr (Ah),46,source spec table
+GSSMF063,"Cold cranking (CCA, EN) A",425,source spec table
+GSSMF063,Length (mm),207,source spec table
+GSSMF063,Width (mm),175,source spec table
+GSSMF063,Height (mm),175,source spec table
+GSSMF063,Case / size code,LB1 DIN,source spec table
+GSSMF063,Terminal type,T1,source spec table
+GSSMF063,Layout code,0,source spec table
+GSSMF063,Positive terminal side*,Right,source spec table
+GSSMF063,Hold-down,B13/B14,source spec table
+GSSMF063,Plate technology,Ca/Ca,source spec table
+GSSMF063,Separator,PE,source spec table
+GSSMF063,Lid type,SMF,source spec table
+GSSMF063,End venting,Yes,source spec table
+GSSMF063,Handles,Yes,source spec table
+GSSMF063,Flame arrestor,Yes,source spec table
+GSSMF063,Recommended charge rate (A),3,source spec table
+GSSMF063,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF063,VDA roll-over test,No,source spec table
+GSSMF063,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF063,Engine starts (series claim),40000,source spec table
+GSAGM115,Voltage (V),12,source spec table
+GSAGM115,Capacity 20hr (Ah),80,source spec table
+GSAGM115,"Cold cranking (CCA, EN) A",800,source spec table
+GSAGM115,Length (mm),317,source spec table
+GSAGM115,Width (mm),175,source spec table
+GSAGM115,Height (mm),190,source spec table
+GSAGM115,Case / size code,L4 DIN AGM,source spec table
+GSAGM115,Terminal type,T1,source spec table
+GSAGM115,Layout code,0,source spec table
+GSAGM115,Positive terminal side*,Right,source spec table
+GSAGM115,Hold-down,B13,source spec table
+GSAGM115,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM115,Separator,AGM,source spec table
+GSAGM115,Lid type,VRLA,source spec table
+GSAGM115,End venting,Yes,source spec table
+GSAGM115,Handles,Yes,source spec table
+GSAGM115,Flame arrestor,Yes,source spec table
+GSAGM115,Recommended charge rate (A),5.6,source spec table
+GSAGM115,EN performance marking,W5-C2-V3-M3,source spec table
+GSAGM115,VDA roll-over test,Yes,source spec table
+GSAGM115,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM115,Engine starts (series claim),360000,source spec table
+GSEFB027,Voltage (V),12,source spec table
+GSEFB027,Capacity 20hr (Ah),65,source spec table
+GSEFB027,"Cold cranking (CCA, EN) A",600,source spec table
+GSEFB027,Length (mm),243,source spec table
+GSEFB027,Width (mm),175,source spec table
+GSEFB027,Height (mm),190,source spec table
+GSEFB027,Case / size code,L2 DIN EFB,source spec table
+GSEFB027,Terminal type,T1,source spec table
+GSEFB027,Layout code,0,source spec table
+GSEFB027,Positive terminal side*,Right,source spec table
+GSEFB027,Hold-down,B13,source spec table
+GSEFB027,Plate technology,Ca/Ca,source spec table
+GSEFB027,Separator,PE,source spec table
+GSEFB027,Lid type,SMF,source spec table
+GSEFB027,End venting,Yes,source spec table
+GSEFB027,Handles,Yes,source spec table
+GSEFB027,Flame arrestor,Yes,source spec table
+GSEFB027,Recommended charge rate (A),4.55,source spec table
+GSEFB027,EN performance marking,W4-C2-V3-M2,source spec table
+GSEFB027,VDA roll-over test,Yes,source spec table
+GSEFB027,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB027,Engine starts (series claim),270000,source spec table
+GSEFB096,Voltage (V),12,source spec table
+GSEFB096,Capacity 20hr (Ah),75,source spec table
+GSEFB096,"Cold cranking (CCA, EN) A",700,source spec table
+GSEFB096,Length (mm),278,source spec table
+GSEFB096,Width (mm),175,source spec table
+GSEFB096,Height (mm),190,source spec table
+GSEFB096,Case / size code,L3 DIN EFB,source spec table
+GSEFB096,Terminal type,T1,source spec table
+GSEFB096,Layout code,0,source spec table
+GSEFB096,Positive terminal side*,Right,source spec table
+GSEFB096,Hold-down,B13,source spec table
+GSEFB096,Plate technology,Ca/Ca,source spec table
+GSEFB096,Separator,PE,source spec table
+GSEFB096,Lid type,SMF,source spec table
+GSEFB096,End venting,Yes,source spec table
+GSEFB096,Handles,Yes,source spec table
+GSEFB096,Flame arrestor,Yes,source spec table
+GSEFB096,Recommended charge rate (A),5.25,source spec table
+GSEFB096,EN performance marking,W4-C2-V3-M2,source spec table
+GSEFB096,VDA roll-over test,Yes,source spec table
+GSEFB096,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB096,Engine starts (series claim),270000,source spec table
+GSEFB100,Voltage (V),12,source spec table
+GSEFB100,Capacity 20hr (Ah),65,source spec table
+GSEFB100,"Cold cranking (CCA, EN) A",650,source spec table
+GSEFB100,Length (mm),278,source spec table
+GSEFB100,Width (mm),175,source spec table
+GSEFB100,Height (mm),175,source spec table
+GSEFB100,Case / size code,LB3 DIN EFB,source spec table
+GSEFB100,Terminal type,T1,source spec table
+GSEFB100,Layout code,0,source spec table
+GSEFB100,Positive terminal side*,Right,source spec table
+GSEFB100,Hold-down,B13,source spec table
+GSEFB100,Plate technology,Ca/Ca,source spec table
+GSEFB100,Separator,PE,source spec table
+GSEFB100,Lid type,SMF,source spec table
+GSEFB100,End venting,Yes,source spec table
+GSEFB100,Handles,Yes,source spec table
+GSEFB100,Flame arrestor,Yes,source spec table
+GSEFB100,Recommended charge rate (A),4.55,source spec table
+GSEFB100,EN performance marking,W4-C2-V3-M2,source spec table
+GSEFB100,VDA roll-over test,Yes,source spec table
+GSEFB100,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB100,Engine starts (series claim),270000,source spec table
+GSSMF019,Voltage (V),12,source spec table
+GSSMF019,Capacity 20hr (Ah),95,source spec table
+GSSMF019,"Cold cranking (CCA, EN) A",800,source spec table
+GSSMF019,Length (mm),353,source spec table
+GSSMF019,Width (mm),175,source spec table
+GSSMF019,Height (mm),190,source spec table
+GSSMF019,Case / size code,L5 DIN,source spec table
+GSSMF019,Terminal type,T1,source spec table
+GSSMF019,Layout code,0,source spec table
+GSSMF019,Positive terminal side*,Right,source spec table
+GSSMF019,Hold-down,B13,source spec table
+GSSMF019,Plate technology,Ca/Ca,source spec table
+GSSMF019,Separator,PE,source spec table
+GSSMF019,Lid type,SMF,source spec table
+GSSMF019,End venting,Yes,source spec table
+GSSMF019,Handles,Yes,source spec table
+GSSMF019,Flame arrestor,Yes,source spec table
+GSSMF019,Recommended charge rate (A),7,source spec table
+GSSMF019,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF019,VDA roll-over test,No,source spec table
+GSSMF019,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF019,Engine starts (series claim),40000,source spec table
+GSSMF335,Voltage (V),12,source spec table
+GSSMF335,Capacity 20hr (Ah),95,source spec table
+GSSMF335,"Cold cranking (CCA, EN) A",800,source spec table
+GSSMF335,Length (mm),306,source spec table
+GSSMF335,Width (mm),175,source spec table
+GSSMF335,Height (mm),222,source spec table
+GSSMF335,Case / size code,D31 JIS,source spec table
+GSSMF335,Terminal type,T1,source spec table
+GSSMF335,Layout code,0,source spec table
+GSSMF335,Positive terminal side*,Right,source spec table
+GSSMF335,Hold-down,B1,source spec table
+GSSMF335,Plate technology,Ca/Ca,source spec table
+GSSMF335,Separator,PE,source spec table
+GSSMF335,Lid type,Flat SMF,source spec table
+GSSMF335,End venting,Yes,source spec table
+GSSMF335,Handles,Yes,source spec table
+GSSMF335,Flame arrestor,Yes,source spec table
+GSSMF335,Recommended charge rate (A),7,source spec table
+GSSMF335,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF335,VDA roll-over test,No,source spec table
+GSSMF335,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF335,Engine starts (series claim),40000,source spec table
+GSAGM020,Voltage (V),12,source spec table
+GSAGM020,Capacity 20hr (Ah),105,source spec table
+GSAGM020,"Cold cranking (CCA, EN) A",950,source spec table
+GSAGM020,Length (mm),394,source spec table
+GSAGM020,Width (mm),175,source spec table
+GSAGM020,Height (mm),190,source spec table
+GSAGM020,Case / size code,L6 DIN AGM,source spec table
+GSAGM020,Terminal type,T1,source spec table
+GSAGM020,Layout code,0,source spec table
+GSAGM020,Positive terminal side*,Right,source spec table
+GSAGM020,Hold-down,B13,source spec table
+GSAGM020,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM020,Separator,AGM,source spec table
+GSAGM020,Lid type,VRLA,source spec table
+GSAGM020,End venting,Yes,source spec table
+GSAGM020,Handles,Yes,source spec table
+GSAGM020,Flame arrestor,Yes,source spec table
+GSAGM020,Recommended charge rate (A),7.35,source spec table
+GSAGM020,EN performance marking,W5-C2-V3-M3,source spec table
+GSAGM020,VDA roll-over test,Yes,source spec table
+GSAGM020,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM020,Engine starts (series claim),360000,source spec table
+GSAGM027,Voltage (V),12,source spec table
+GSAGM027,Capacity 20hr (Ah),60,source spec table
+GSAGM027,"Cold cranking (CCA, EN) A",640,source spec table
+GSAGM027,Length (mm),243,source spec table
+GSAGM027,Width (mm),175,source spec table
+GSAGM027,Height (mm),190,source spec table
+GSAGM027,Case / size code,L2 DIN AGM,source spec table
+GSAGM027,Terminal type,T1,source spec table
+GSAGM027,Layout code,0,source spec table
+GSAGM027,Positive terminal side*,Right,source spec table
+GSAGM027,Hold-down,B13,source spec table
+GSAGM027,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM027,Separator,AGM,source spec table
+GSAGM027,Lid type,VRLA,source spec table
+GSAGM027,End venting,Yes,source spec table
+GSAGM027,Handles,Yes,source spec table
+GSAGM027,Flame arrestor,Yes,source spec table
+GSAGM027,Recommended charge rate (A),4.2,source spec table
+GSAGM027,EN performance marking,W5-C2-V3-M3,source spec table
+GSAGM027,VDA roll-over test,Yes,source spec table
+GSAGM027,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM027,Engine starts (series claim),360000,source spec table
+GSEFB005,Voltage (V),12,source spec table
+GSEFB005,Capacity 20hr (Ah),65,source spec table
+GSEFB005,"Cold cranking (CCA, EN) A",620,source spec table
+GSEFB005,Length (mm),231,source spec table
+GSEFB005,Width (mm),173,source spec table
+GSEFB005,Height (mm),225,source spec table
+GSEFB005,Case / size code,D23 JIS EFB (Q55R/Q85R),source spec table
+GSEFB005,Terminal type,T1,source spec table
+GSEFB005,Layout code,0,source spec table
+GSEFB005,Positive terminal side*,Right,source spec table
+GSEFB005,Hold-down,N,source spec table
+GSEFB005,Plate technology,Ca/Ca,source spec table
+GSEFB005,Separator,PE,source spec table
+GSEFB005,Lid type,Raised Plug,source spec table
+GSEFB005,End venting,No,source spec table
+GSEFB005,Handles,No,source spec table
+GSEFB005,Flame arrestor,Yes,source spec table
+GSEFB005,Recommended charge rate (A),4.55,source spec table
+GSEFB005,EN performance marking,W4-C2-V3-M1,source spec table
+GSEFB005,VDA roll-over test,No,source spec table
+GSEFB005,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB005,Engine starts (series claim),270000,source spec table
+GSSMF075,Voltage (V),12,source spec table
+GSSMF075,Capacity 20hr (Ah),60,source spec table
+GSSMF075,"Cold cranking (CCA, EN) A",540,source spec table
+GSSMF075,Length (mm),243,source spec table
+GSSMF075,Width (mm),175,source spec table
+GSSMF075,Height (mm),175,source spec table
+GSSMF075,Case / size code,LB2 DIN,source spec table
+GSSMF075,Terminal type,T1,source spec table
+GSSMF075,Layout code,0,source spec table
+GSSMF075,Positive terminal side*,Right,source spec table
+GSSMF075,Hold-down,B13/B14,source spec table
+GSSMF075,Plate technology,Ca/Ca,source spec table
+GSSMF075,Separator,PE,source spec table
+GSSMF075,Lid type,SMF,source spec table
+GSSMF075,End venting,Yes,source spec table
+GSSMF075,Handles,Yes,source spec table
+GSSMF075,Flame arrestor,Yes,source spec table
+GSSMF075,Recommended charge rate (A),4,source spec table
+GSSMF075,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF075,VDA roll-over test,No,source spec table
+GSSMF075,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF075,Engine starts (series claim),40000,source spec table
+GSSMF100,Voltage (V),12,source spec table
+GSSMF100,Capacity 20hr (Ah),72,source spec table
+GSSMF100,"Cold cranking (CCA, EN) A",700,source spec table
+GSSMF100,Length (mm),278,source spec table
+GSSMF100,Width (mm),175,source spec table
+GSSMF100,Height (mm),175,source spec table
+GSSMF100,Case / size code,LB3 DIN,source spec table
+GSSMF100,Terminal type,T1,source spec table
+GSSMF100,Layout code,0,source spec table
+GSSMF100,Positive terminal side*,Right,source spec table
+GSSMF100,Hold-down,B13/B14,source spec table
+GSSMF100,Plate technology,Ca/Ca,source spec table
+GSSMF100,Separator,PE,source spec table
+GSSMF100,Lid type,SMF,source spec table
+GSSMF100,End venting,Yes,source spec table
+GSSMF100,Handles,Yes,source spec table
+GSSMF100,Flame arrestor,Yes,source spec table
+GSSMF100,Recommended charge rate (A),5,source spec table
+GSSMF100,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF100,VDA roll-over test,No,source spec table
+GSSMF100,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF100,Engine starts (series claim),40000,source spec table
+GSSMF110,Voltage (V),12,source spec table
+GSSMF110,Capacity 20hr (Ah),80,source spec table
+GSSMF110,"Cold cranking (CCA, EN) A",740,source spec table
+GSSMF110,Length (mm),315,source spec table
+GSSMF110,Width (mm),175,source spec table
+GSSMF110,Height (mm),175,source spec table
+GSSMF110,Case / size code,LB4 DIN,source spec table
+GSSMF110,Terminal type,T1,source spec table
+GSSMF110,Layout code,0,source spec table
+GSSMF110,Positive terminal side*,Right,source spec table
+GSSMF110,Hold-down,B13,source spec table
+GSSMF110,Plate technology,Ca/Ca,source spec table
+GSSMF110,Separator,PE,source spec table
+GSSMF110,Lid type,SMF,source spec table
+GSSMF110,End venting,Yes,source spec table
+GSSMF110,Handles,Yes,source spec table
+GSSMF110,Flame arrestor,Yes,source spec table
+GSSMF110,Recommended charge rate (A),6,source spec table
+GSSMF110,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF110,VDA roll-over test,No,source spec table
+GSSMF110,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF110,Engine starts (series claim),40000,source spec table
+GSSMF334,Voltage (V),12,source spec table
+GSSMF334,Capacity 20hr (Ah),95,source spec table
+GSSMF334,"Cold cranking (CCA, EN) A",800,source spec table
+GSSMF334,Length (mm),306,source spec table
+GSSMF334,Width (mm),175,source spec table
+GSSMF334,Height (mm),222,source spec table
+GSSMF334,Case / size code,D31 JIS,source spec table
+GSSMF334,Terminal type,T1,source spec table
+GSSMF334,Layout code,1,source spec table
+GSSMF334,Positive terminal side*,Left,source spec table
+GSSMF334,Hold-down,B1,source spec table
+GSSMF334,Plate technology,Ca/Ca,source spec table
+GSSMF334,Separator,PE,source spec table
+GSSMF334,Lid type,Flat SMF,source spec table
+GSSMF334,End venting,Yes,source spec table
+GSSMF334,Handles,Yes,source spec table
+GSSMF334,Flame arrestor,Yes,source spec table
+GSSMF334,Recommended charge rate (A),7,source spec table
+GSSMF334,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF334,VDA roll-over test,No,source spec table
+GSSMF334,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF334,Engine starts (series claim),40000,source spec table
+GSSMF642,Voltage (V),12,derived from product name
+GSSMF642,Capacity (Ah),110,derived from product name
+GSSMF642,"Cold cranking (CCA, EN) A",925,derived from product name
+GS421,Voltage (V),6,source spec table
+GS421,Capacity 20hr (Ah),56,source spec table
+GS421,"Cold cranking (CCA, EN) A",250,source spec table
+GS421,Length (mm),169,source spec table
+GS421,Width (mm),174,source spec table
+GS421,Height (mm),217,source spec table
+GS421,Case / size code,Hard Rubber,source spec table
+GS421,Terminal type,T1,source spec table
+GS421,Layout code,0,source spec table
+GS421,Positive terminal side*,Right,source spec table
+GS421,Hold-down,N,source spec table
+GS421,Plate technology,Sb/Sb,source spec table
+GS421,Separator,PE,source spec table
+GS421,Lid type,Raised Plug,source spec table
+GS421,End venting,No,source spec table
+GS421,Handles,No,source spec table
+GS421,Flame arrestor,No,source spec table
+GS421,Recommended charge rate (A),4,source spec table
+GS421,EN performance marking,W1-C1-V1-E1,source spec table
+GS421,VDA roll-over test,No,source spec table
+GS421,Start-Stop suitable,No — 6V classic & vintage vehicles,source spec table
+GS421,Engine starts (series claim),—,source spec table
+GS501,Voltage (V),6,derived from product name
+GS501,Capacity (Ah),85,derived from product name
+GS501,"Cold cranking (CCA, EN) A",385,derived from product name
+GSGS-895,Voltage (V),12,derived from product name
+GSGS-895,Capacity (Ah),26,derived from product name
+GSGS-895,"Cold cranking (CCA, EN) A",250,derived from product name
+GSGS-896,Voltage (V),12,derived from product name
+GSGS-896,Capacity (Ah),26,derived from product name
+GSGS-896,"Cold cranking (CCA, EN) A",250,derived from product name
+GSAGM019,Voltage (V),12,source spec table
+GSAGM019,Capacity 20hr (Ah),95,source spec table
+GSAGM019,"Cold cranking (CCA, EN) A",850,source spec table
+GSAGM019,Length (mm),353,source spec table
+GSAGM019,Width (mm),175,source spec table
+GSAGM019,Height (mm),190,source spec table
+GSAGM019,Case / size code,L5 DIN AGM,source spec table
+GSAGM019,Terminal type,T1,source spec table
+GSAGM019,Layout code,0,source spec table
+GSAGM019,Positive terminal side*,Right,source spec table
+GSAGM019,Hold-down,B13,source spec table
+GSAGM019,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM019,Separator,AGM,source spec table
+GSAGM019,Lid type,VRLA,source spec table
+GSAGM019,End venting,Yes,source spec table
+GSAGM019,Handles,Yes,source spec table
+GSAGM019,Flame arrestor,Yes,source spec table
+GSAGM019,Recommended charge rate (A),6.65,source spec table
+GSAGM019,EN performance marking,W5-C2-V3-M3,source spec table
+GSAGM019,VDA roll-over test,Yes,source spec table
+GSAGM019,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM019,Engine starts (series claim),360000,source spec table
+GSAGM096,Voltage (V),12,source spec table
+GSAGM096,Capacity 20hr (Ah),70,source spec table
+GSAGM096,"Cold cranking (CCA, EN) A",760,source spec table
+GSAGM096,Length (mm),278,source spec table
+GSAGM096,Width (mm),175,source spec table
+GSAGM096,Height (mm),190,source spec table
+GSAGM096,Case / size code,L3 DIN AGM,source spec table
+GSAGM096,Terminal type,T1,source spec table
+GSAGM096,Layout code,0,source spec table
+GSAGM096,Positive terminal side*,Right,source spec table
+GSAGM096,Hold-down,B13,source spec table
+GSAGM096,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM096,Separator,AGM,source spec table
+GSAGM096,Lid type,VRLA,source spec table
+GSAGM096,End venting,Yes,source spec table
+GSAGM096,Handles,Yes,source spec table
+GSAGM096,Flame arrestor,Yes,source spec table
+GSAGM096,Recommended charge rate (A),4.9,source spec table
+GSAGM096,EN performance marking,W5-C2-V3-M3,source spec table
+GSAGM096,VDA roll-over test,Yes,source spec table
+GSAGM096,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM096,Engine starts (series claim),360000,source spec table
+GSAGM012,Voltage (V),12,source spec table
+GSAGM012,Capacity 20hr (Ah),50,source spec table
+GSAGM012,"Cold cranking (CCA, EN) A",520,source spec table
+GSAGM012,Length (mm),207,source spec table
+GSAGM012,Width (mm),175,source spec table
+GSAGM012,Height (mm),190,source spec table
+GSAGM012,Case / size code,L1 DIN AGM,source spec table
+GSAGM012,Terminal type,T1,source spec table
+GSAGM012,Layout code,0,source spec table
+GSAGM012,Positive terminal side*,Right,source spec table
+GSAGM012,Hold-down,B13,source spec table
+GSAGM012,Plate technology,Ca/Ca VRLA,source spec table
+GSAGM012,Separator,AGM,source spec table
+GSAGM012,Lid type,VRLA,source spec table
+GSAGM012,End venting,Yes,source spec table
+GSAGM012,Handles,No,source spec table
+GSAGM012,Flame arrestor,Yes,source spec table
+GSAGM012,Recommended charge rate (A),3.5,source spec table
+GSAGM012,EN performance marking,—,source spec table
+GSAGM012,VDA roll-over test,Yes,source spec table
+GSAGM012,Start-Stop suitable,"Yes — Start-Stop with high electrical demand, regenerative braking & energy recovery",source spec table
+GSAGM012,Engine starts (series claim),360000,source spec table
+GSB7012-050,Voltage (V),12,derived from product name
+GSB7012-050,Capacity (Ah),50,derived from product name
+GSB7012-050,"Cold cranking (CCA, EN) A",540,derived from product name
+GSEFB019,Voltage (V),12,source spec table
+GSEFB019,Capacity 20hr (Ah),100,source spec table
+GSEFB019,"Cold cranking (CCA, EN) A",850,source spec table
+GSEFB019,Length (mm),353,source spec table
+GSEFB019,Width (mm),175,source spec table
+GSEFB019,Height (mm),190,source spec table
+GSEFB019,Case / size code,L5 DIN EFB,source spec table
+GSEFB019,Terminal type,T1,source spec table
+GSEFB019,Layout code,0,source spec table
+GSEFB019,Positive terminal side*,Right,source spec table
+GSEFB019,Hold-down,B13,source spec table
+GSEFB019,Plate technology,Ca/Ca,source spec table
+GSEFB019,Separator,PE,source spec table
+GSEFB019,Lid type,SMF,source spec table
+GSEFB019,End venting,Yes,source spec table
+GSEFB019,Handles,Yes,source spec table
+GSEFB019,Flame arrestor,Yes,source spec table
+GSEFB019,Recommended charge rate (A),7,source spec table
+GSEFB019,EN performance marking,—,source spec table
+GSEFB019,VDA roll-over test,Yes,source spec table
+GSEFB019,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB019,Engine starts (series claim),270000,source spec table
+GSEFB030,Voltage (V),12,source spec table
+GSEFB030,Capacity 20hr (Ah),80,source spec table
+GSEFB030,"Cold cranking (CCA, EN) A",760,source spec table
+GSEFB030,Length (mm),260,source spec table
+GSEFB030,Width (mm),173,source spec table
+GSEFB030,Height (mm),222,source spec table
+GSEFB030,Case / size code,D26 JIS EFB (S95R),source spec table
+GSEFB030,Terminal type,T1,source spec table
+GSEFB030,Layout code,0,source spec table
+GSEFB030,Positive terminal side*,Right,source spec table
+GSEFB030,Hold-down,N,source spec table
+GSEFB030,Plate technology,Ca/Ca,source spec table
+GSEFB030,Separator,PE,source spec table
+GSEFB030,Lid type,Raised Plug,source spec table
+GSEFB030,End venting,No,source spec table
+GSEFB030,Handles,No,source spec table
+GSEFB030,Flame arrestor,Yes,source spec table
+GSEFB030,Recommended charge rate (A),5.6,source spec table
+GSEFB030,EN performance marking,W4-C2-V3-M1,source spec table
+GSEFB030,VDA roll-over test,Yes,source spec table
+GSEFB030,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB030,Engine starts (series claim),270000,source spec table
+GSEFB110,Voltage (V),12,source spec table
+GSEFB110,Capacity 20hr (Ah),75,source spec table
+GSEFB110,"Cold cranking (CCA, EN) A",730,source spec table
+GSEFB110,Length (mm),315,source spec table
+GSEFB110,Width (mm),175,source spec table
+GSEFB110,Height (mm),175,source spec table
+GSEFB110,Case / size code,LB4 DIN EFB,source spec table
+GSEFB110,Terminal type,T1,source spec table
+GSEFB110,Layout code,0,source spec table
+GSEFB110,Positive terminal side*,Right,source spec table
+GSEFB110,Hold-down,B13,source spec table
+GSEFB110,Plate technology,Ca/Ca,source spec table
+GSEFB110,Separator,PE,source spec table
+GSEFB110,Lid type,SMF,source spec table
+GSEFB110,End venting,Yes,source spec table
+GSEFB110,Handles,Yes,source spec table
+GSEFB110,Flame arrestor,Yes,source spec table
+GSEFB110,Recommended charge rate (A),5.25,source spec table
+GSEFB110,EN performance marking,W4-C2-V3-M2,source spec table
+GSEFB110,VDA roll-over test,Yes,source spec table
+GSEFB110,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB110,Engine starts (series claim),270000,source spec table
+GSEFB115,Voltage (V),12,source spec table
+GSEFB115,Capacity 20hr (Ah),85,source spec table
+GSEFB115,"Cold cranking (CCA, EN) A",760,source spec table
+GSEFB115,Length (mm),317,source spec table
+GSEFB115,Width (mm),175,source spec table
+GSEFB115,Height (mm),190,source spec table
+GSEFB115,Case / size code,L4 DIN EFB,source spec table
+GSEFB115,Terminal type,T1,source spec table
+GSEFB115,Layout code,0,source spec table
+GSEFB115,Positive terminal side*,Right,source spec table
+GSEFB115,Hold-down,B13,source spec table
+GSEFB115,Plate technology,Ca/Ca,source spec table
+GSEFB115,Separator,PE,source spec table
+GSEFB115,Lid type,SMF,source spec table
+GSEFB115,End venting,Yes,source spec table
+GSEFB115,Handles,Yes,source spec table
+GSEFB115,Flame arrestor,Yes,source spec table
+GSEFB115,Recommended charge rate (A),5.95,source spec table
+GSEFB115,EN performance marking,W4-C2-V3-M2,source spec table
+GSEFB115,VDA roll-over test,Yes,source spec table
+GSEFB115,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB115,Engine starts (series claim),270000,source spec table
+GSEFB335,Voltage (V),12,source spec table
+GSEFB335,Capacity 20hr (Ah),80,source spec table
+GSEFB335,"Cold cranking (CCA, EN) A",780,source spec table
+GSEFB335,Length (mm),305,source spec table
+GSEFB335,Width (mm),173,source spec table
+GSEFB335,Height (mm),225,source spec table
+GSEFB335,Case / size code,D31 JIS EFB (T110),source spec table
+GSEFB335,Terminal type,T1,source spec table
+GSEFB335,Layout code,0,source spec table
+GSEFB335,Positive terminal side*,Right,source spec table
+GSEFB335,Hold-down,N,source spec table
+GSEFB335,Plate technology,Ca/Ca,source spec table
+GSEFB335,Separator,PE,source spec table
+GSEFB335,Lid type,Raised Plug,source spec table
+GSEFB335,End venting,No,source spec table
+GSEFB335,Handles,No,source spec table
+GSEFB335,Flame arrestor,Yes,source spec table
+GSEFB335,Recommended charge rate (A),5.6,source spec table
+GSEFB335,EN performance marking,W4-C2-V3-M1,source spec table
+GSEFB335,VDA roll-over test,Yes,source spec table
+GSEFB335,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB335,Engine starts (series claim),270000,source spec table
+GSEFB014,Voltage (V),12,derived from product name
+GSEFB014,Capacity (Ah),65,derived from product name
+GSEFB014,"Cold cranking (CCA, EN) A",620,derived from product name
+GSEFB031,Voltage (V),12,source spec table
+GSEFB031,Capacity 20hr (Ah),72,source spec table
+GSEFB031,"Cold cranking (CCA, EN) A",720,source spec table
+GSEFB031,Length (mm),260,source spec table
+GSEFB031,Width (mm),173,source spec table
+GSEFB031,Height (mm),222,source spec table
+GSEFB031,Case / size code,D26 JIS EFB (S95R),source spec table
+GSEFB031,Terminal type,T1,source spec table
+GSEFB031,Layout code,1,source spec table
+GSEFB031,Positive terminal side*,Left,source spec table
+GSEFB031,Hold-down,N,source spec table
+GSEFB031,Plate technology,Ca/Ca,source spec table
+GSEFB031,Separator,PE,source spec table
+GSEFB031,Lid type,Raised Plug,source spec table
+GSEFB031,End venting,No,source spec table
+GSEFB031,Handles,No,source spec table
+GSEFB031,Flame arrestor,Yes,source spec table
+GSEFB031,Recommended charge rate (A),5.04,source spec table
+GSEFB031,EN performance marking,—,source spec table
+GSEFB031,VDA roll-over test,Yes,source spec table
+GSEFB031,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB031,Engine starts (series claim),270000,source spec table
+GSEFB053,Voltage (V),12,source spec table
+GSEFB053,Capacity 20hr (Ah),45,source spec table
+GSEFB053,"Cold cranking (CCA, EN) A",450,source spec table
+GSEFB053,Length (mm),238,source spec table
+GSEFB053,Width (mm),128,source spec table
+GSEFB053,Height (mm),227,source spec table
+GSEFB053,Case / size code,B24 JIS EFB (N55),source spec table
+GSEFB053,Terminal type,T1/T3,source spec table
+GSEFB053,Layout code,0,source spec table
+GSEFB053,Positive terminal side*,Right,source spec table
+GSEFB053,Hold-down,N,source spec table
+GSEFB053,Plate technology,Ca/Ca,source spec table
+GSEFB053,Separator,PE,source spec table
+GSEFB053,Lid type,Flat,source spec table
+GSEFB053,End venting,No,source spec table
+GSEFB053,Handles,No,source spec table
+GSEFB053,Flame arrestor,Yes,source spec table
+GSEFB053,Recommended charge rate (A),3.15,source spec table
+GSEFB053,EN performance marking,—,source spec table
+GSEFB053,VDA roll-over test,Yes,source spec table
+GSEFB053,Start-Stop suitable,Yes — Start-Stop with standard electrical demand,source spec table
+GSEFB053,Engine starts (series claim),270000,source spec table
+GSEFB629,Voltage (V),12,derived from product name
+GSEFB629,Capacity (Ah),185,derived from product name
+GSEFB629,"Cold cranking (CCA, EN) A",1230,derived from product name
+GSGYAUX14,Voltage (V),12,source spec table
+GSGYAUX14,Capacity 20hr (Ah),12.6,source spec table
+GSGYAUX14,"Cold cranking (CCA, EN) A",200,source spec table
+GSGYAUX14,Length (mm),150,source spec table
+GSGYAUX14,Width (mm),87,source spec table
+GSGYAUX14,Height (mm),145,source spec table
+GSGYAUX14,Case / size code,MC AGM,source spec table
+GSGYAUX14,Terminal type,5,source spec table
+GSGYAUX14,Layout code,1,source spec table
+GSGYAUX14,Positive terminal side*,Left,source spec table
+GSGYAUX14,Hold-down,N,source spec table
+GSGYAUX14,Plate technology,Ca/Ca VRLA,source spec table
+GSGYAUX14,Separator,AGM,source spec table
+GSGYAUX14,Lid type,VRLA,source spec table
+GSGYAUX14,End venting,Yes,source spec table
+GSGYAUX14,Handles,No,source spec table
+GSGYAUX14,Flame arrestor,No,source spec table
+GSGYAUX14,Recommended charge rate (A),1,source spec table
+GSGYAUX14,EN performance marking,—,source spec table
+GSGYAUX14,VDA roll-over test,No,source spec table
+GSGYAUX14,Start-Stop suitable,n/a — auxiliary / specific OE application,source spec table
+GSGYAUX14,Engine starts (series claim),—,source spec table
+GSGYAUX9,Voltage (V),12,derived from product name
+GSGYAUX9,Capacity (Ah),8.4,derived from product name
+GSGYAUX9,"Cold cranking (CCA, EN) A",120,derived from product name
+GSHJ-S46B24L(S),Voltage (V),12,source spec table
+GSHJ-S46B24L(S),Capacity 20hr (Ah),45,source spec table
+GSHJ-S46B24L(S),"Cold cranking (CCA, EN) A",325,source spec table
+GSHJ-S46B24L(S),Length (mm),238,source spec table
+GSHJ-S46B24L(S),Width (mm),126,source spec table
+GSHJ-S46B24L(S),Height (mm),227,source spec table
+GSHJ-S46B24L(S),Case / size code,B24 JIS,source spec table
+GSHJ-S46B24L(S),Terminal type,T1,source spec table
+GSHJ-S46B24L(S),Layout code,0,source spec table
+GSHJ-S46B24L(S),Positive terminal side*,Right,source spec table
+GSHJ-S46B24L(S),Hold-down,N,source spec table
+GSHJ-S46B24L(S),Plate technology,Ca/Ca,source spec table
+GSHJ-S46B24L(S),Separator,Glass mat,source spec table
+GSHJ-S46B24L(S),Lid type,Central Venting,source spec table
+GSHJ-S46B24L(S),End venting,Yes,source spec table
+GSHJ-S46B24L(S),Handles,No,source spec table
+GSHJ-S46B24L(S),Flame arrestor,Yes,source spec table
+GSHJ-S46B24L(S),Recommended charge rate (A),3,source spec table
+GSHJ-S46B24L(S),EN performance marking,W5-C2-V2-E2,source spec table
+GSHJ-S46B24L(S),VDA roll-over test,No,source spec table
+GSHJ-S46B24L(S),Start-Stop suitable,n/a — auxiliary / specific OE application,source spec table
+GSHJ-S46B24L(S),Engine starts (series claim),—,source spec table
+GSHJ-S46B24R,Voltage (V),12,source spec table
+GSHJ-S46B24R,Capacity 20hr (Ah),45,source spec table
+GSHJ-S46B24R,"Cold cranking (CCA, EN) A",325,source spec table
+GSHJ-S46B24R,Length (mm),238,source spec table
+GSHJ-S46B24R,Width (mm),129,source spec table
+GSHJ-S46B24R,Height (mm),227,source spec table
+GSHJ-S46B24R,Case / size code,B24 JIS,source spec table
+GSHJ-S46B24R,Terminal type,T3,source spec table
+GSHJ-S46B24R,Layout code,1,source spec table
+GSHJ-S46B24R,Positive terminal side*,Left,source spec table
+GSHJ-S46B24R,Hold-down,N,source spec table
+GSHJ-S46B24R,Plate technology,Ca/Ca,source spec table
+GSHJ-S46B24R,Separator,Glass mat,source spec table
+GSHJ-S46B24R,Lid type,Central Venting,source spec table
+GSHJ-S46B24R,End venting,Yes,source spec table
+GSHJ-S46B24R,Handles,Yes,source spec table
+GSHJ-S46B24R,Flame arrestor,Yes,source spec table
+GSHJ-S46B24R,Recommended charge rate (A),3,source spec table
+GSHJ-S46B24R,EN performance marking,W5-C2-V2-E2,source spec table
+GSHJ-S46B24R,VDA roll-over test,No,source spec table
+GSHJ-S46B24R,Start-Stop suitable,n/a — auxiliary / specific OE application,source spec table
+GSHJ-S46B24R,Engine starts (series claim),—,source spec table
+GSGS-L26-70,Voltage (V),12,derived from product name
+GSGS-L26-70,Capacity (Ah),70,derived from product name
+GSGS-L26-70,"Cold cranking (CCA, EN) A",480,derived from product name
+GSGS-L26-80,Voltage (V),12,derived from product name
+GSGS-L26-80,Capacity (Ah),80,derived from product name
+GSGS-L26-80,"Cold cranking (CCA, EN) A",560,derived from product name
+GSGS-L26-AGM,Voltage (V),12,derived from product name
+GSGS-L26-AGM,Capacity (Ah),90,derived from product name
+GSGS-L26-AGM,"Cold cranking (CCA, EN) A",300,derived from product name
+GSGS-L28-EFB,Voltage (V),12,derived from product name
+GSGS-L28-EFB,Capacity (Ah),75,derived from product name
+GSGS-L28-EFB,"Cold cranking (CCA, EN) A",730,derived from product name
+GSGS-L31-EFB,Voltage (V),12,derived from product name
+GSGS-L31-EFB,Capacity (Ah),100,derived from product name
+GSGS-L31-EFB,"Cold cranking (CCA, EN) A",750,derived from product name
+GSGS-L35-100,Voltage (V),12,derived from product name
+GSGS-L35-100,Capacity (Ah),100,derived from product name
+GSGS-L35-100,"Cold cranking (CCA, EN) A",720,derived from product name
+GSGS-L35-115,Voltage (V),12,derived from product name
+GSGS-L35-115,Capacity (Ah),115,derived from product name
+GSGS-L35-115,"Cold cranking (CCA, EN) A",750,derived from product name
+GSGS-L35-90,Voltage (V),12,derived from product name
+GSGS-L35-90,Capacity (Ah),90,derived from product name
+GSGS-L35-90,"Cold cranking (CCA, EN) A",680,derived from product name
+GSGS-L36-100,Voltage (V),12,derived from product name
+GSGS-L36-100,Capacity (Ah),100,derived from product name
+GSGS-L36-100,"Cold cranking (CCA, EN) A",900,derived from product name
+GSGS-L36-AGM,Voltage (V),12,derived from product name
+GSGS-L36-AGM,Capacity (Ah),95,derived from product name
+GSGS-L36-AGM,"Cold cranking (CCA, EN) A",850,derived from product name
+GSGS-L36-EFB,Voltage (V),12,derived from product name
+GSGS-L36-EFB,Capacity (Ah),100,derived from product name
+GSGS-L36-EFB,"Cold cranking (CCA, EN) A",850,derived from product name
+GSGS-M27-90,Voltage (V),12,derived from product name
+GSGS-M27-90,Capacity (Ah),90,derived from product name
+GSGS-M27-90,"Cold cranking (CCA, EN) A",720,derived from product name
+GSGS-M31-100,Voltage (V),12,derived from product name
+GSGS-M31-100,Capacity (Ah),100,derived from product name
+GSGS-M31-100,"Cold cranking (CCA, EN) A",800,derived from product name
+GSMF038,Voltage (V),12,source spec table
+GSMF038,Capacity 20hr (Ah),35,source spec table
+GSMF038,"Cold cranking (CCA, EN) A",330,source spec table
+GSMF038,Length (mm),243,source spec table
+GSMF038,Width (mm),135,source spec table
+GSMF038,Height (mm),202,source spec table
+GSMF038,Case / size code,A (British Leyland),source spec table
+GSMF038,Terminal type,T1,source spec table
+GSMF038,Layout code,1,source spec table
+GSMF038,Positive terminal side*,Left,source spec table
+GSMF038,Hold-down,B12,source spec table
+GSMF038,Plate technology,Ca/Ca,source spec table
+GSMF038,Separator,PE,source spec table
+GSMF038,Lid type,Raised Plug,source spec table
+GSMF038,End venting,No,source spec table
+GSMF038,Handles,No,source spec table
+GSMF038,Flame arrestor,No,source spec table
+GSMF038,Recommended charge rate (A),2,source spec table
+GSMF038,EN performance marking,W3-C2-V2-E1,source spec table
+GSMF038,VDA roll-over test,No,source spec table
+GSMF038,Start-Stop suitable,"No — not suitable for Start-Stop, regenerative braking or energy recovery",source spec table
+GSMF038,Engine starts (series claim),20000,source spec table
+GSMF048,Voltage (V),12,source spec table
+GSMF048,Capacity 20hr (Ah),45,source spec table
+GSMF048,"Cold cranking (CCA, EN) A",350,source spec table
+GSMF048,Length (mm),220,source spec table
+GSMF048,Width (mm),135,source spec table
+GSMF048,Height (mm),225,source spec table
+GSMF048,Case / size code,E2 (Talbot),source spec table
+GSMF048,Terminal type,T1,source spec table
+GSMF048,Layout code,0,source spec table
+GSMF048,Positive terminal side*,Right,source spec table
+GSMF048,Hold-down,B1,source spec table
+GSMF048,Plate technology,Ca/Ca,source spec table
+GSMF048,Separator,PE,source spec table
+GSMF048,Lid type,Raised Plug,source spec table
+GSMF048,End venting,No,source spec table
+GSMF048,Handles,No,source spec table
+GSMF048,Flame arrestor,No,source spec table
+GSMF048,Recommended charge rate (A),3,source spec table
+GSMF048,EN performance marking,W3-C2-V2-E1,source spec table
+GSMF048,VDA roll-over test,No,source spec table
+GSMF048,Start-Stop suitable,"No — not suitable for Start-Stop, regenerative braking or energy recovery",source spec table
+GSMF048,Engine starts (series claim),20000,source spec table
+GSMF049,Voltage (V),12,source spec table
+GSMF049,Capacity 20hr (Ah),45,source spec table
+GSMF049,"Cold cranking (CCA, EN) A",350,source spec table
+GSMF049,Length (mm),220,source spec table
+GSMF049,Width (mm),135,source spec table
+GSMF049,Height (mm),225,source spec table
+GSMF049,Case / size code,E2 (Talbot),source spec table
+GSMF049,Terminal type,T1,source spec table
+GSMF049,Layout code,1,source spec table
+GSMF049,Positive terminal side*,Left,source spec table
+GSMF049,Hold-down,B1,source spec table
+GSMF049,Plate technology,Ca/Ca,source spec table
+GSMF049,Separator,PE,source spec table
+GSMF049,Lid type,Raised Plug,source spec table
+GSMF049,End venting,No,source spec table
+GSMF049,Handles,No,source spec table
+GSMF049,Flame arrestor,No,source spec table
+GSMF049,Recommended charge rate (A),3,source spec table
+GSMF049,EN performance marking,W3-C2-V2-E1,source spec table
+GSMF049,VDA roll-over test,No,source spec table
+GSMF049,Start-Stop suitable,"No — not suitable for Start-Stop, regenerative braking or energy recovery",source spec table
+GSMF049,Engine starts (series claim),20000,source spec table
+GSMF072,Voltage (V),12,source spec table
+GSMF072,Capacity 20hr (Ah),70,source spec table
+GSMF072,"Cold cranking (CCA, EN) A",570,source spec table
+GSMF072,Length (mm),257,source spec table
+GSMF072,Width (mm),172,source spec table
+GSMF072,Height (mm),204,source spec table
+GSMF072,Case / size code,D26 T-Lid (Volvo),source spec table
+GSMF072,Terminal type,T1,source spec table
+GSMF072,Layout code,1,source spec table
+GSMF072,Positive terminal side*,Left,source spec table
+GSMF072,Hold-down,N,source spec table
+GSMF072,Plate technology,Ca/Ca,source spec table
+GSMF072,Separator,PE,source spec table
+GSMF072,Lid type,Kamina,source spec table
+GSMF072,End venting,Yes,source spec table
+GSMF072,Handles,Yes,source spec table
+GSMF072,Flame arrestor,No,source spec table
+GSMF072,Recommended charge rate (A),5,source spec table
+GSMF072,EN performance marking,W3-C2-V2-E1,source spec table
+GSMF072,VDA roll-over test,No,source spec table
+GSMF072,Start-Stop suitable,"No — not suitable for Start-Stop, regenerative braking or energy recovery",source spec table
+GSMF072,Engine starts (series claim),20000,source spec table
+GSMF612,Voltage (V),12,derived from product name
+GSMF612,Capacity (Ah),143,derived from product name
+GSMF612,"Cold cranking (CCA, EN) A",900,derived from product name
+GSMF616,Voltage (V),12,derived from product name
+GSMF616,Capacity (Ah),110,derived from product name
+GSMF616,"Cold cranking (CCA, EN) A",680,derived from product name
+GSMF618,Voltage (V),12,derived from product name
+GSMF618,Capacity (Ah),110,derived from product name
+GSMF618,"Cold cranking (CCA, EN) A",680,derived from product name
+GSMF620,Voltage (V),12,derived from product name
+GSMF620,Capacity (Ah),180,derived from product name
+GSMF620,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF622,Voltage (V),12,derived from product name
+GSMF622,Capacity (Ah),150,derived from product name
+GSMF622,"Cold cranking (CCA, EN) A",900,derived from product name
+GSMF623,Voltage (V),12,derived from product name
+GSMF623,Capacity (Ah),180,derived from product name
+GSMF623,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF624,Voltage (V),12,derived from product name
+GSMF624,Capacity (Ah),200,derived from product name
+GSMF624,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF625,Voltage (V),12,derived from product name
+GSMF625,Capacity (Ah),200,derived from product name
+GSMF625,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF626,Voltage (V),12,derived from product name
+GSMF626,Capacity (Ah),180,derived from product name
+GSMF626,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF627,Voltage (V),12,derived from product name
+GSMF627,Capacity (Ah),120,derived from product name
+GSMF627,"Cold cranking (CCA, EN) A",680,derived from product name
+GSMF629,Voltage (V),12,derived from product name
+GSMF629,Capacity (Ah),180,derived from product name
+GSMF629,"Cold cranking (CCA, EN) A",1100,derived from product name
+GSMF630,Voltage (V),12,derived from product name
+GSMF630,Capacity (Ah),143,derived from product name
+GSMF630,"Cold cranking (CCA, EN) A",900,derived from product name
+GSMF643,Voltage (V),12,derived from product name
+GSMF643,Capacity (Ah),100,derived from product name
+GSMF643,"Cold cranking (CCA, EN) A",680,derived from product name
+GSMF644,Voltage (V),12,derived from product name
+GSMF644,Capacity (Ah),100,derived from product name
+GSMF644,"Cold cranking (CCA, EN) A",680,derived from product name
+GSMF655,Voltage (V),12,derived from product name
+GSMF655,Capacity (Ah),126,derived from product name
+GSMF655,"Cold cranking (CCA, EN) A",750,derived from product name
+GSMF656,Voltage (V),12,derived from product name
+GSMF656,Capacity (Ah),126,derived from product name
+GSMF656,"Cold cranking (CCA, EN) A",750,derived from product name
+GSMF663,Voltage (V),12,derived from product name
+GSMF663,Capacity (Ah),110,derived from product name
+GSMF663,"Cold cranking (CCA, EN) A",750,derived from product name
+GSMF664,Voltage (V),12,derived from product name
+GSMF664,Capacity (Ah),110,derived from product name
+GSMF664,"Cold cranking (CCA, EN) A",750,derived from product name
+GSSMF005,Voltage (V),12,source spec table
+GSSMF005,Capacity 20hr (Ah),60,source spec table
+GSSMF005,"Cold cranking (CCA, EN) A",540,source spec table
+GSSMF005,Length (mm),232,source spec table
+GSSMF005,Width (mm),173,source spec table
+GSSMF005,Height (mm),225,source spec table
+GSSMF005,Case / size code,D23 JIS,source spec table
+GSSMF005,Terminal type,T1,source spec table
+GSSMF005,Layout code,0,source spec table
+GSSMF005,Positive terminal side*,Right,source spec table
+GSSMF005,Hold-down,N,source spec table
+GSSMF005,Plate technology,Ca/Ca,source spec table
+GSSMF005,Separator,PE,source spec table
+GSSMF005,Lid type,Flat SMF,source spec table
+GSSMF005,End venting,Yes,source spec table
+GSSMF005,Handles,Yes,source spec table
+GSSMF005,Flame arrestor,Yes,source spec table
+GSSMF005,Recommended charge rate (A),4,source spec table
+GSSMF005,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF005,VDA roll-over test,No,source spec table
+GSSMF005,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF005,Engine starts (series claim),40000,source spec table
+GSSMF014,Voltage (V),12,source spec table
+GSSMF014,Capacity 20hr (Ah),60,source spec table
+GSSMF014,"Cold cranking (CCA, EN) A",540,source spec table
+GSSMF014,Length (mm),232,source spec table
+GSSMF014,Width (mm),173,source spec table
+GSSMF014,Height (mm),225,source spec table
+GSSMF014,Case / size code,D23 JIS,source spec table
+GSSMF014,Terminal type,T1,source spec table
+GSSMF014,Layout code,1,source spec table
+GSSMF014,Positive terminal side*,Left,source spec table
+GSSMF014,Hold-down,N,source spec table
+GSSMF014,Plate technology,Ca/Ca,source spec table
+GSSMF014,Separator,PE,source spec table
+GSSMF014,Lid type,Flat SMF,source spec table
+GSSMF014,End venting,Yes,source spec table
+GSSMF014,Handles,Yes,source spec table
+GSSMF014,Flame arrestor,Yes,source spec table
+GSSMF014,Recommended charge rate (A),4,source spec table
+GSSMF014,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF014,VDA roll-over test,No,source spec table
+GSSMF014,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF014,Engine starts (series claim),40000,source spec table
+GSSMF017,Voltage (V),12,source spec table
+GSSMF017,Capacity 20hr (Ah),90,source spec table
+GSSMF017,"Cold cranking (CCA, EN) A",760,source spec table
+GSSMF017,Length (mm),353,source spec table
+GSSMF017,Width (mm),175,source spec table
+GSSMF017,Height (mm),175,source spec table
+GSSMF017,Case / size code,LB5 DIN,source spec table
+GSSMF017,Terminal type,T1,source spec table
+GSSMF017,Layout code,0,source spec table
+GSSMF017,Positive terminal side*,Right,source spec table
+GSSMF017,Hold-down,B13,source spec table
+GSSMF017,Plate technology,Ca/Ca,source spec table
+GSSMF017,Separator,PE,source spec table
+GSSMF017,Lid type,SMF,source spec table
+GSSMF017,End venting,Yes,source spec table
+GSSMF017,Handles,Yes,source spec table
+GSSMF017,Flame arrestor,Yes,source spec table
+GSSMF017,Recommended charge rate (A),6,source spec table
+GSSMF017,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF017,VDA roll-over test,No,source spec table
+GSSMF017,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF017,Engine starts (series claim),40000,source spec table
+GSSMF020,Voltage (V),12,source spec table
+GSSMF020,Capacity 20hr (Ah),110,source spec table
+GSSMF020,"Cold cranking (CCA, EN) A",900,source spec table
+GSSMF020,Length (mm),394,source spec table
+GSSMF020,Width (mm),175,source spec table
+GSSMF020,Height (mm),190,source spec table
+GSSMF020,Case / size code,L6 DIN,source spec table
+GSSMF020,Terminal type,T1,source spec table
+GSSMF020,Layout code,0,source spec table
+GSSMF020,Positive terminal side*,Right,source spec table
+GSSMF020,Hold-down,B13,source spec table
+GSSMF020,Plate technology,Ca/Ca,source spec table
+GSSMF020,Separator,PE,source spec table
+GSSMF020,Lid type,SMF,source spec table
+GSSMF020,End venting,Yes,source spec table
+GSSMF020,Handles,Yes,source spec table
+GSSMF020,Flame arrestor,Yes,source spec table
+GSSMF020,Recommended charge rate (A),8,source spec table
+GSSMF020,EN performance marking,W4-C2-V3-E2,source spec table
+GSSMF020,VDA roll-over test,Yes,source spec table
+GSSMF020,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF020,Engine starts (series claim),40000,source spec table
+GSSMF053,Voltage (V),12,source spec table
+GSSMF053,Capacity 20hr (Ah),45,source spec table
+GSSMF053,"Cold cranking (CCA, EN) A",400,source spec table
+GSSMF053,Length (mm),238,source spec table
+GSSMF053,Width (mm),129,source spec table
+GSSMF053,Height (mm),225,source spec table
+GSSMF053,Case / size code,B24 JIS,source spec table
+GSSMF053,Terminal type,T1/T3,source spec table
+GSSMF053,Layout code,0,source spec table
+GSSMF053,Positive terminal side*,Right,source spec table
+GSSMF053,Hold-down,N,source spec table
+GSSMF053,Plate technology,Ca/Ca,source spec table
+GSSMF053,Separator,PE,source spec table
+GSSMF053,Lid type,Flat SMF,source spec table
+GSSMF053,End venting,Yes,source spec table
+GSSMF053,Handles,Yes,source spec table
+GSSMF053,Flame arrestor,Yes,source spec table
+GSSMF053,Recommended charge rate (A),3,source spec table
+GSSMF053,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF053,VDA roll-over test,Yes,source spec table
+GSSMF053,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF053,Engine starts (series claim),40000,source spec table
+GSSMF054,Voltage (V),12,source spec table
+GSSMF054,Capacity 20hr (Ah),40,source spec table
+GSSMF054,"Cold cranking (CCA, EN) A",360,source spec table
+GSSMF054,Length (mm),187,source spec table
+GSSMF054,Width (mm),127,source spec table
+GSSMF054,Height (mm),227,source spec table
+GSSMF054,Case / size code,B19 JIS,source spec table
+GSSMF054,Terminal type,T1/T3,source spec table
+GSSMF054,Layout code,0,source spec table
+GSSMF054,Positive terminal side*,Right,source spec table
+GSSMF054,Hold-down,N,source spec table
+GSSMF054,Plate technology,Ca/Ca,source spec table
+GSSMF054,Separator,PE,source spec table
+GSSMF054,Lid type,Flat SMF,source spec table
+GSSMF054,End venting,Yes,source spec table
+GSSMF054,Handles,Yes,source spec table
+GSSMF054,Flame arrestor,Yes,source spec table
+GSSMF054,Recommended charge rate (A),3,source spec table
+GSSMF054,EN performance marking,W4-C2-V3-E1,source spec table
+GSSMF054,VDA roll-over test,Yes,source spec table
+GSSMF054,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF054,Engine starts (series claim),40000,source spec table
+GSSMF055,Voltage (V),12,source spec table
+GSSMF055,Capacity 20hr (Ah),40,source spec table
+GSSMF055,"Cold cranking (CCA, EN) A",360,source spec table
+GSSMF055,Length (mm),187,source spec table
+GSSMF055,Width (mm),127,source spec table
+GSSMF055,Height (mm),226,source spec table
+GSSMF055,Case / size code,B19 JIS,source spec table
+GSSMF055,Terminal type,T1/T3,source spec table
+GSSMF055,Layout code,1,source spec table
+GSSMF055,Positive terminal side*,Left,source spec table
+GSSMF055,Hold-down,N,source spec table
+GSSMF055,Plate technology,Ca/Ca,source spec table
+GSSMF055,Separator,PE,source spec table
+GSSMF055,Lid type,Flat SMF,source spec table
+GSSMF055,End venting,Yes,source spec table
+GSSMF055,Handles,Yes,source spec table
+GSSMF055,Flame arrestor,Yes,source spec table
+GSSMF055,Recommended charge rate (A),3,source spec table
+GSSMF055,EN performance marking,W4-C2-V3-E1,source spec table
+GSSMF055,VDA roll-over test,Yes,source spec table
+GSSMF055,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF055,Engine starts (series claim),40000,source spec table
+GSSMF056,Voltage (V),12,source spec table
+GSSMF056,Capacity 20hr (Ah),40,source spec table
+GSSMF056,"Cold cranking (CCA, EN) A",360,source spec table
+GSSMF056,Length (mm),187,source spec table
+GSSMF056,Width (mm),137,source spec table
+GSSMF056,Height (mm),223,source spec table
+GSSMF056,Case / size code,B19 JIS,source spec table
+GSSMF056,Terminal type,T1/T3,source spec table
+GSSMF056,Layout code,0,source spec table
+GSSMF056,Positive terminal side*,Right,source spec table
+GSSMF056,Hold-down,B1,source spec table
+GSSMF056,Plate technology,Ca/Ca,source spec table
+GSSMF056,Separator,PE,source spec table
+GSSMF056,Lid type,Flat SMF,source spec table
+GSSMF056,End venting,Yes,source spec table
+GSSMF056,Handles,Yes,source spec table
+GSSMF056,Flame arrestor,Yes,source spec table
+GSSMF056,Recommended charge rate (A),3,source spec table
+GSSMF056,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF056,VDA roll-over test,Yes,source spec table
+GSSMF056,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF056,Engine starts (series claim),40000,source spec table
+GSSMF057,Voltage (V),12,source spec table
+GSSMF057,Capacity 20hr (Ah),45,source spec table
+GSSMF057,"Cold cranking (CCA, EN) A",400,source spec table
+GSSMF057,Length (mm),238,source spec table
+GSSMF057,Width (mm),129,source spec table
+GSSMF057,Height (mm),223,source spec table
+GSSMF057,Case / size code,B24 JIS,source spec table
+GSSMF057,Terminal type,T1/T3,source spec table
+GSSMF057,Layout code,1,source spec table
+GSSMF057,Positive terminal side*,Left,source spec table
+GSSMF057,Hold-down,N,source spec table
+GSSMF057,Plate technology,Ca/Ca,source spec table
+GSSMF057,Separator,PE,source spec table
+GSSMF057,Lid type,Flat SMF,source spec table
+GSSMF057,End venting,Yes,source spec table
+GSSMF057,Handles,Yes,source spec table
+GSSMF057,Flame arrestor,Yes,source spec table
+GSSMF057,Recommended charge rate (A),3,source spec table
+GSSMF057,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF057,VDA roll-over test,Yes,source spec table
+GSSMF057,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF057,Engine starts (series claim),40000,source spec table
+GSSMF068,Voltage (V),12,source spec table
+GSSMF068,Capacity 20hr (Ah),72,source spec table
+GSSMF068,"Cold cranking (CCA, EN) A",600,source spec table
+GSSMF068,Length (mm),264,source spec table
+GSSMF068,Width (mm),175,source spec table
+GSSMF068,Height (mm),220,source spec table
+GSSMF068,Case / size code,D26 + BH JIS,source spec table
+GSSMF068,Terminal type,T1,source spec table
+GSSMF068,Layout code,0,source spec table
+GSSMF068,Positive terminal side*,Right,source spec table
+GSSMF068,Hold-down,B7,source spec table
+GSSMF068,Plate technology,Ca/Ca,source spec table
+GSSMF068,Separator,PE,source spec table
+GSSMF068,Lid type,SMF,source spec table
+GSSMF068,End venting,Yes,source spec table
+GSSMF068,Handles,Yes,source spec table
+GSSMF068,Flame arrestor,Yes,source spec table
+GSSMF068,Recommended charge rate (A),5,source spec table
+GSSMF068,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF068,VDA roll-over test,No,source spec table
+GSSMF068,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF068,Engine starts (series claim),40000,source spec table
+GSSMF069,Voltage (V),12,source spec table
+GSSMF069,Capacity 20hr (Ah),72,source spec table
+GSSMF069,"Cold cranking (CCA, EN) A",600,source spec table
+GSSMF069,Length (mm),264,source spec table
+GSSMF069,Width (mm),175,source spec table
+GSSMF069,Height (mm),220,source spec table
+GSSMF069,Case / size code,D26 + BH JIS,source spec table
+GSSMF069,Terminal type,T1,source spec table
+GSSMF069,Layout code,1,source spec table
+GSSMF069,Positive terminal side*,Left,source spec table
+GSSMF069,Hold-down,B7,source spec table
+GSSMF069,Plate technology,Ca/Ca,source spec table
+GSSMF069,Separator,PE,source spec table
+GSSMF069,Lid type,SMF,source spec table
+GSSMF069,End venting,Yes,source spec table
+GSSMF069,Handles,Yes,source spec table
+GSSMF069,Flame arrestor,Yes,source spec table
+GSSMF069,Recommended charge rate (A),5,source spec table
+GSSMF069,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF069,VDA roll-over test,No,source spec table
+GSSMF069,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF069,Engine starts (series claim),40000,source spec table
+GSSMF077,Voltage (V),12,source spec table
+GSSMF077,Capacity 20hr (Ah),44,source spec table
+GSSMF077,"Cold cranking (CCA, EN) A",360,source spec table
+GSSMF077,Length (mm),207,source spec table
+GSSMF077,Width (mm),175,source spec table
+GSSMF077,Height (mm),190,source spec table
+GSSMF077,Case / size code,L1 DIN,source spec table
+GSSMF077,Terminal type,T1,source spec table
+GSSMF077,Layout code,1,source spec table
+GSSMF077,Positive terminal side*,Left,source spec table
+GSSMF077,Hold-down,B13,source spec table
+GSSMF077,Plate technology,Ca/Ca,source spec table
+GSSMF077,Separator,PE,source spec table
+GSSMF077,Lid type,SMF,source spec table
+GSSMF077,End venting,Yes,source spec table
+GSSMF077,Handles,Yes,source spec table
+GSSMF077,Flame arrestor,Yes,source spec table
+GSSMF077,Recommended charge rate (A),3,source spec table
+GSSMF077,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF077,VDA roll-over test,No,source spec table
+GSSMF077,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF077,Engine starts (series claim),40000,source spec table
+GSSMF078,Voltage (V),12,source spec table
+GSSMF078,Capacity 20hr (Ah),60,source spec table
+GSSMF078,"Cold cranking (CCA, EN) A",540,source spec table
+GSSMF078,Length (mm),243,source spec table
+GSSMF078,Width (mm),175,source spec table
+GSSMF078,Height (mm),190,source spec table
+GSSMF078,Case / size code,L2 DIN,source spec table
+GSSMF078,Terminal type,T1,source spec table
+GSSMF078,Layout code,1,source spec table
+GSSMF078,Positive terminal side*,Left,source spec table
+GSSMF078,Hold-down,B13,source spec table
+GSSMF078,Plate technology,Ca/Ca,source spec table
+GSSMF078,Separator,PE,source spec table
+GSSMF078,Lid type,SMF,source spec table
+GSSMF078,End venting,Yes,source spec table
+GSSMF078,Handles,Yes,source spec table
+GSSMF078,Flame arrestor,Yes,source spec table
+GSSMF078,Recommended charge rate (A),4,source spec table
+GSSMF078,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF078,VDA roll-over test,No,source spec table
+GSSMF078,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF078,Engine starts (series claim),40000,source spec table
+GSSMF086,Voltage (V),12,source spec table
+GSSMF086,Capacity 20hr (Ah),75,source spec table
+GSSMF086,"Cold cranking (CCA, EN) A",650,source spec table
+GSSMF086,Length (mm),278,source spec table
+GSSMF086,Width (mm),175,source spec table
+GSSMF086,Height (mm),190,source spec table
+GSSMF086,Case / size code,L3 DIN,source spec table
+GSSMF086,Terminal type,T1,source spec table
+GSSMF086,Layout code,1,source spec table
+GSSMF086,Positive terminal side*,Left,source spec table
+GSSMF086,Hold-down,B13,source spec table
+GSSMF086,Plate technology,Ca/Ca,source spec table
+GSSMF086,Separator,PE,source spec table
+GSSMF086,Lid type,SMF,source spec table
+GSSMF086,End venting,Yes,source spec table
+GSSMF086,Handles,Yes,source spec table
+GSSMF086,Flame arrestor,Yes,source spec table
+GSSMF086,Recommended charge rate (A),5,source spec table
+GSSMF086,EN performance marking,W4-C2-V3-E1,source spec table
+GSSMF086,VDA roll-over test,No,source spec table
+GSSMF086,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF086,Engine starts (series claim),40000,source spec table
+GSSMF108,Voltage (V),12,source spec table
+GSSMF108,Capacity 20hr (Ah),50,source spec table
+GSSMF108,"Cold cranking (CCA, EN) A",420,source spec table
+GSSMF108,Length (mm),202,source spec table
+GSSMF108,Width (mm),173,source spec table
+GSSMF108,Height (mm),225,source spec table
+GSSMF108,Case / size code,D20 JIS,source spec table
+GSSMF108,Terminal type,T1,source spec table
+GSSMF108,Layout code,0,source spec table
+GSSMF108,Positive terminal side*,Right,source spec table
+GSSMF108,Hold-down,B1,source spec table
+GSSMF108,Plate technology,Ca/Ca,source spec table
+GSSMF108,Separator,PE,source spec table
+GSSMF108,Lid type,Flat SMF,source spec table
+GSSMF108,End venting,Yes,source spec table
+GSSMF108,Handles,Yes,source spec table
+GSSMF108,Flame arrestor,Yes,source spec table
+GSSMF108,Recommended charge rate (A),4,source spec table
+GSSMF108,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF108,VDA roll-over test,Yes,source spec table
+GSSMF108,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF108,Engine starts (series claim),40000,source spec table
+GSSMF115,Voltage (V),12,source spec table
+GSSMF115,Capacity 20hr (Ah),82,source spec table
+GSSMF115,"Cold cranking (CCA, EN) A",740,source spec table
+GSSMF115,Length (mm),317,source spec table
+GSSMF115,Width (mm),175,source spec table
+GSSMF115,Height (mm),190,source spec table
+GSSMF115,Case / size code,L4 DIN,source spec table
+GSSMF115,Terminal type,T1,source spec table
+GSSMF115,Layout code,0,source spec table
+GSSMF115,Positive terminal side*,Right,source spec table
+GSSMF115,Hold-down,B13,source spec table
+GSSMF115,Plate technology,Ca/Ca,source spec table
+GSSMF115,Separator,PE,source spec table
+GSSMF115,Lid type,SMF,source spec table
+GSSMF115,End venting,Yes,source spec table
+GSSMF115,Handles,Yes,source spec table
+GSSMF115,Flame arrestor,Yes,source spec table
+GSSMF115,Recommended charge rate (A),6,source spec table
+GSSMF115,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF115,VDA roll-over test,No,source spec table
+GSSMF115,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF115,Engine starts (series claim),40000,source spec table
+GSSMF202,Voltage (V),12,source spec table
+GSSMF202,Capacity 20hr (Ah),40,source spec table
+GSSMF202,"Cold cranking (CCA, EN) A",330,source spec table
+GSSMF202,Length (mm),175,source spec table
+GSSMF202,Width (mm),175,source spec table
+GSSMF202,Height (mm),190,source spec table
+GSSMF202,Case / size code,L0 DIN,source spec table
+GSSMF202,Terminal type,T1,source spec table
+GSSMF202,Layout code,0,source spec table
+GSSMF202,Positive terminal side*,Right,source spec table
+GSSMF202,Hold-down,B13,source spec table
+GSSMF202,Plate technology,Ca/Ca,source spec table
+GSSMF202,Separator,PE,source spec table
+GSSMF202,Lid type,SMF,source spec table
+GSSMF202,End venting,Yes,source spec table
+GSSMF202,Handles,Yes,source spec table
+GSSMF202,Flame arrestor,Yes,source spec table
+GSSMF202,Recommended charge rate (A),3,source spec table
+GSSMF202,EN performance marking,W4-C2-V2-E1,source spec table
+GSSMF202,VDA roll-over test,No,source spec table
+GSSMF202,Start-Stop suitable,No — conventional (non Start-Stop) vehicles,source spec table
+GSSMF202,Engine starts (series claim),40000,source spec table
+GSSMF623,Voltage (V),12,derived from product name
+GSSMF623,Capacity (Ah),180,derived from product name
+GSSMF623,"Cold cranking (CCA, EN) A",1175,derived from product name
+GSSMF627,Voltage (V),12,derived from product name
+GSSMF627,Capacity (Ah),143,derived from product name
+GSSMF627,"Cold cranking (CCA, EN) A",900,derived from product name
+GSSMF629,Voltage (V),12,derived from product name
+GSSMF629,Capacity (Ah),180,derived from product name
+GSSMF629,"Cold cranking (CCA, EN) A",1175,derived from product name
+GSSMF640,Voltage (V),12,derived from product name
+GSSMF640,Capacity (Ah),100,derived from product name
+GSSMF640,"Cold cranking (CCA, EN) A",800,derived from product name
+GSSMF663,Voltage (V),12,derived from product name
+GSSMF663,Capacity (Ah),112,derived from product name
+GSSMF663,"Cold cranking (CCA, EN) A",870,derived from product name
+GSSMF665,Voltage (V),12,derived from product name
+GSSMF665,Capacity (Ah),112,derived from product name
+GSSMF665,"Cold cranking (CCA, EN) A",870,derived from product name
+GSGS-U1,Voltage (V),12,derived from product name
+GSGS-U1,Capacity (Ah),30,derived from product name
+GSGS-U1,"Cold cranking (CCA, EN) A",330,derived from product name
+GSGS-U1R,Voltage (V),12,derived from product name
+GSGS-U1R,Capacity (Ah),30,derived from product name
+GSGS-U1R,"Cold cranking (CCA, EN) A",330,derived from product name
+GSXVR627,Voltage (V),12,derived from product name
+GSXVR627,Capacity (Ah),145,derived from product name
+GSXVR627,"Cold cranking (CCA, EN) A",900,derived from product name
+GSXVR629,Voltage (V),12,derived from product name
+GSXVR629,Capacity (Ah),185,derived from product name
+GSXVR629,"Cold cranking (CCA, EN) A",1200,derived from product name
+GSYBX3102,Voltage (V),12,derived from product name
+GSYBX3102,Capacity (Ah),42,derived from product name
+GSYBX3102,"Cold cranking (CCA, EN) A",390,derived from product name
+GSYBX3113,Voltage (V),12,derived from product name
+GSYBX3113,Capacity (Ah),50,derived from product name
+GSYBX3113,"Cold cranking (CCA, EN) A",530,derived from product name
+GSYBX3750,Voltage (V),12,derived from product name
+GSYBX3750,Capacity (Ah),66,derived from product name
+GSYBX3750,"Cold cranking (CCA, EN) A",660,derived from product name
+GSYT12A(WC),Voltage (V),12,derived from product name
+GSYT19BL(WC),Voltage (V),12,derived from product name
+GSYT7B(WC),Voltage (V),12,derived from product name
+GSYTX12(WC),Voltage (V),12,derived from product name
+GSYTX14(WC),Voltage (V),12,derived from product name
+GSYTX20L(WC),Voltage (V),12,derived from product name
+GSYTX7A(WC),Voltage (V),12,derived from product name
+GSYTZ10S(WC),Voltage (V),12,derived from product name
+GSYTZ5S(WC),Voltage (V),12,derived from product name
+GSYTZ7V(WC),Voltage (V),12,derived from product name
+LL22,Brand,Lucas,source spec table
+LL22,Part Number,LL22,source spec table
+LL22,Battery Range,Premium Leisure,source spec table
+LL22,Technology,Sealed lead-acid,source spec table
+LL22,ETN,975075042,source spec table
+LL22,Voltage (V),12 V,source spec table
+LL22,Capacity (Ah),75 Ah,source spec table
+LL22,CCA (EN A),420 A (EN),source spec table
+LL22,Length (mm),266 mm,source spec table
+LL22,Width (mm),175 mm,source spec table
+LL22,Height (mm),225 mm,source spec table
+LL22,Weight (kg),18.5 kg,source spec table
+LL22,Terminal Layout,1,source spec table
+LL22,Terminal Type,1,source spec table
+LL22,Hold Down,B1,source spec table
