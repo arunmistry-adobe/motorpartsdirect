@@ -139,16 +139,184 @@ function buildSearch(section) {
   }
   form.append(input, button);
 
+  const resultsUrl = (term) => {
+    const encoded = encodeURIComponent(term);
+    return template.includes('{query}')
+      ? template.replace('{query}', encoded)
+      : `${template}${template.includes('?') ? '&' : '?'}q=${encoded}`;
+  };
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const term = input.value.trim();
     if (!term || !template) return;
-    const encoded = encodeURIComponent(term);
-    window.location.href = template.includes('{query}')
-      ? template.replace('{query}', encoded)
-      : `${template}${template.includes('?') ? '&' : '?'}q=${encoded}`;
+    window.location.href = resultsUrl(term);
   });
+  // eslint-disable-next-line no-use-before-define
+  if (template) attachTypeahead(form, input, resultsUrl);
   return form;
+}
+
+const TYPEAHEAD_PAGE_SIZE = 4;
+const TYPEAHEAD_MIN_CHARS = 3;
+const TYPEAHEAD_MAX_CATEGORIES = 3;
+
+/** "car-parts/electrical/car-batteries" -> "Car parts › Electrical › Car batteries" */
+const categoryLabel = (path) => path.split('/')
+  .map((s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()))
+  .join(' › ');
+
+/**
+ * Most specific matching categories from the search response's `categories` facet: drops the
+ * catalog root ("all") and any category whose subcategory in the list has the same count.
+ * @param {Array} facets ProductSearchResult facets
+ * @returns {Array<{ path: string, count: number }>}
+ */
+function topCategories(facets) {
+  const buckets = (facets || []).find((f) => f.attribute === 'categories')?.buckets || [];
+  const paths = buckets.filter((b) => b.title && b.title !== 'all')
+    .map((b) => ({ path: b.title, count: b.count }));
+  return paths
+    .filter((c) => !paths.some((o) => o.path.startsWith(`${c.path}/`) && o.count === c.count))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, TYPEAHEAD_MAX_CATEGORIES);
+}
+
+/**
+ * Type-ahead under the search box, as in the Commerce boilerplate header: the product discovery
+ * drop-in's SearchResults container rendered in the "popover" scope, fed by search() as the
+ * shopper types. Drop-in code loads on first use.
+ * @param {HTMLFormElement} form search form (the results panel is appended to it)
+ * @param {HTMLInputElement} input search input
+ * @param {(term: string) => string} resultsUrl builds the full results page URL for a term
+ */
+function attachTypeahead(form, input, resultsUrl) {
+  const panel = el('div', 'header-search-results');
+  panel.id = 'header-search-results';
+  panel.hidden = true;
+  const categoriesArea = el('div', 'header-search-categories');
+  categoriesArea.hidden = true;
+  const productsArea = el('div', 'header-search-products');
+  panel.append(categoriesArea, productsArea);
+  form.append(panel);
+  input.setAttribute('aria-controls', panel.id);
+  input.setAttribute('aria-expanded', 'false');
+
+  let hasProducts = false;
+  let hasCategories = false;
+  const hasResults = () => hasProducts || hasCategories;
+  const show = (open) => {
+    panel.hidden = !open;
+    input.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  // Categories come from the same response as the product suggestions (no extra request).
+  const renderCategories = (phrase, facets) => {
+    const categories = phrase ? topCategories(facets) : [];
+    hasCategories = categories.length > 0;
+    categoriesArea.hidden = !hasCategories;
+    if (!hasCategories) {
+      categoriesArea.replaceChildren();
+      return;
+    }
+    const list = el('ul', 'header-search-categories-list');
+    categories.forEach(({ path, count }) => {
+      const url = new URL(resultsUrl(phrase), window.location.origin);
+      url.searchParams.set('filter', `categories:${path}`);
+      const link = el('a', 'header-search-category', [
+        el('span', 'header-search-category-name', [categoryLabel(path)]),
+        el('span', 'header-search-category-count', [`(${count})`]),
+      ]);
+      link.href = `${url.pathname}${url.search}`;
+      list.append(el('li', '', [link]));
+    });
+    categoriesArea.replaceChildren(el('p', 'header-search-section-title', ['Categories']), list);
+  };
+
+  let loading;
+  let search;
+  const load = () => {
+    loading ??= (async () => {
+      await import('../../scripts/initializers/search.js');
+      const [
+        api, { render }, { SearchResults }, { tryRenderAemAssetsImage }, commerce,
+      ] = await Promise.all([
+        import('@dropins/storefront-product-discovery/api.js'),
+        import('@dropins/storefront-product-discovery/render.js'),
+        import('@dropins/storefront-product-discovery/containers/SearchResults.js'),
+        import('@dropins/tools/lib/aem/assets.js'),
+        import('../../scripts/commerce.js'),
+      ]);
+      search = api.search;
+      const labels = await commerce.fetchPlaceholders().catch(() => ({}));
+      const viewAllLabel = labels.Global?.SearchViewAll || 'View all results';
+
+      await render.render(SearchResults, {
+        skeletonCount: TYPEAHEAD_PAGE_SIZE,
+        scope: 'popover',
+        routeProduct: ({ urlKey, sku }) => commerce.getProductLink(urlKey, sku),
+        onSearchResult: (results) => {
+          hasProducts = results.length > 0;
+          show(hasResults() && document.activeElement === input);
+        },
+        slots: {
+          ProductImage: (ctx) => {
+            const { product, defaultImageProps } = ctx;
+            const wrapper = document.createElement('a');
+            wrapper.href = commerce.getProductLink(product.urlKey, product.sku);
+            tryRenderAemAssetsImage(ctx, {
+              alias: product.sku,
+              imageProps: defaultImageProps,
+              wrapper,
+              params: { width: defaultImageProps.width, height: defaultImageProps.height },
+            });
+          },
+          Footer: (ctx) => {
+            const viewAll = el('a', 'button header-search-view-all', [viewAllLabel]);
+            viewAll.href = resultsUrl(input.value.trim());
+            ctx.appendChild(viewAll);
+            ctx.onRender((next) => {
+              viewAll.href = resultsUrl(next.variables?.phrase || input.value.trim());
+            });
+          },
+        },
+      })(productsArea);
+    })();
+    return loading;
+  };
+
+  let timer;
+  input.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(async () => {
+      const phrase = input.value.trim();
+      await load();
+      if (phrase.length < TYPEAHEAD_MIN_CHARS) {
+        hasProducts = false;
+        renderCategories('', []);
+        show(false);
+        search(null, { scope: 'popover' });
+        return;
+      }
+      try {
+        const result = await search({
+          phrase,
+          pageSize: TYPEAHEAD_PAGE_SIZE,
+          filter: [{ attribute: 'visibility', in: ['Search', 'Catalog, Search'] }],
+        }, { scope: 'popover' });
+        // ignore a response for a term the shopper has already changed
+        if (input.value.trim() !== phrase) return;
+        renderCategories(phrase, result?.facets);
+        show(hasResults() && document.activeElement === input);
+      } catch (e) {
+        // the drop-in shows its own error state for products
+      }
+    }, 250);
+  });
+
+  input.addEventListener('focus', () => { if (hasResults()) show(true); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+  document.addEventListener('click', (e) => { if (!form.contains(e.target)) show(false); });
 }
 
 const basketCounts = [];
