@@ -9,9 +9,11 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 
 | File | Use |
 |---|---|
-| `products-image-urls.csv` | **Import this one if your Commerce instance can fetch images by URL** (Adobe Commerce as a Cloud Service, or any instance without server file access). Image columns hold the source image URLs on mpdonline.co.uk. |
-| `products.csv` | Same products, but image columns hold file names from `images/`. Use with an import that points at an images directory (on-premise / PaaS: copy `images/` to `var/import/images` and set *Images File Directory* to `images`). |
-| `images/` | 604 product images (600×600 where available), named `<sku>-<n>.jpg`. The first image is the base, small and thumbnail image. |
+| `products.csv` | **Import this one.** All 118 products with **no image columns**: on Adobe Commerce as a Cloud Service with the AEM Assets integration, product images live in AEM Assets and are linked to products by SKU (see *Images in AEM Assets* below). |
+| `mpd-product-images.zip` | **Upload to AEM Assets.** The 604 product images (folder `mpd-product-images/`) plus `image-mapping.csv`. |
+| `image-mapping.csv` | One row per image: `file, sku, roles, position, alt_text, product_name`. The values to set in each asset's Commerce metadata. |
+| `images/` | The same 604 images unzipped (600×600 where available), named `<sku>-<n>.jpg`. |
+| `products-image-urls.csv` | Legacy only: the same products with image columns holding the source image URLs on mpdonline.co.uk. **Do not use with the AEM Assets integration** (the import rejects them); kept for Commerce instances that manage images themselves. |
 | `specifications.csv` | 1,325 technical specification rows (`sku, attribute, value, source`). Not imported by the product CSV; use it to create product attributes later if you want filterable specs. `source` says whether a value came from the source spec table or was derived from the product name. |
 | `source-reference.csv` | One row per product with the source URL and the source inc-VAT price, for checking. |
 | `summary.json` | Counts and any problems found while building (none). |
@@ -34,10 +36,28 @@ Commerce Admin → **System → Data Transfer → Import**:
 - Entity type: **Products**
 - Import behavior: **Add/Update**
 - Field separator `,`, multiple value separator `,`
-- Select `products-image-urls.csv` (or `products.csv` with the images directory)
+- Select `products.csv`
 - **Check Data**, then **Import**
 
 After import, reindex if your instance needs it. The storefront reads products from Catalog Service, which can take a few minutes up to an hour to pick up new products.
+
+## Images in AEM Assets
+
+With the AEM Assets integration, an image appears on a product once its asset carries the Commerce metadata (the **Commerce** tab the integration adds to assets):
+
+| Field | Property | Value from `image-mapping.csv` |
+|---|---|---|
+| Eligible for Commerce | `commerce:isCommerce` | yes, for every image |
+| Product Data (SKUs) | `commerce:skus` | `sku` |
+| Roles | `commerce:roles` | `roles` (`image,small_image,thumbnail` on each product's first image; gallery images have none) |
+| Positions | `commerce:positions` | `position` (1 = main image) |
+| Alt text | `commerce:altTextValues` | `alt_text` |
+
+1. Unzip `mpd-product-images.zip` and upload the `mpd-product-images` folder to AEM Assets.
+2. Set the Commerce metadata on one product's images by hand (e.g. `GSSMF027`: `gssmf027-1.jpg` … `gssmf027-9.jpg`), publish them to Commerce as the integration requires, and check they appear on that product.
+3. Set the rest in bulk: AEM Assets' metadata import (CSV) can apply these fields to all 604 assets. Build that CSV from `image-mapping.csv` with the asset paths of your upload folder, using the exact property format AEM stores on the asset from step 2.
+
+Files are named `<sku in lower case>-<position>.jpg`; 12 SKUs with characters such as `(`, `)` or `+` keep them in lower case in the file name (e.g. `gsytz7v(wc)-1.jpg`), so match on the `sku` column rather than the file name.
 
 ## Known limitations
 
