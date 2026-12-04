@@ -79,8 +79,10 @@ products.forEach((p) => {
   if (!description) description = `<p>${name}</p>`;
   const weightSpec = Object.entries(specs).find(([k]) => /^weight/i.test(k));
   const weight = weightSpec ? Number(String(weightSpec[1]).replace(/[^0-9.]/g, '')) || null : null;
+  // Every product scraped from a brand listing tile belongs to that brand (the GS Yuasa list).
+  const LISTING_BRAND = 'GS Yuasa';
   const brand = specs.Brand || ld.brand?.name || (typeof ld.brand === 'string' ? ld.brand : null)
-    || (/\bGS\b/.test(name) ? 'GS Yuasa' : null);
+    || (p.tile ? LISTING_BRAND : null) || (/\bGS\b/.test(name) ? 'GS Yuasa' : null);
 
   // Images: gallery (600x600) > JSON-LD images > main image > listing thumbnail.
   const ldImages = Array.isArray(ld.image) ? ld.image : (ld.image ? [ld.image] : []);
@@ -132,6 +134,9 @@ products.forEach((p) => {
     source_url: p.url,
     price_inc_vat_on_source: inc ?? '',
     brand: brand || '',
+    // Custom attributes for the Commerce import: attribute code "brand" (must exist and be in the
+    // Default attribute set; for a dropdown attribute the option labels must exist first).
+    additional_attributes: brand ? `brand=${brand}` : '',
   };
   const withImages = (pick) => ({
     ...base,
@@ -153,7 +158,7 @@ fs.readdirSync(path.join(pkgDir, 'images')).forEach((f) => {
 const cols = ['sku', 'store_view_code', 'attribute_set_code', 'product_type', 'categories', 'product_websites', 'name',
   'description', 'short_description', 'weight', 'product_online', 'tax_class_name', 'visibility', 'price', 'url_key',
   'meta_title', 'meta_description', 'base_image', 'base_image_label', 'small_image', 'small_image_label',
-  'thumbnail_image', 'thumbnail_image_label', 'additional_images', 'qty', 'is_in_stock'];
+  'thumbnail_image', 'thumbnail_image_label', 'additional_images', 'qty', 'is_in_stock', 'additional_attributes'];
 // products.csv has no image columns: with the AEM Assets integration (Adobe Commerce as a
 // Cloud Service), product images live in AEM Assets and link to products by SKU, so the
 // product import must not carry image files or URLs.

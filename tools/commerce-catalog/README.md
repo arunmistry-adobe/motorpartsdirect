@@ -9,7 +9,8 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 
 | File | Use |
 |---|---|
-| `products.csv` | **Import this one.** All 118 products with **no image columns**: on Adobe Commerce as a Cloud Service with the AEM Assets integration, product images live in AEM Assets and are linked to products by SKU (see *Images in AEM Assets* below). |
+| `products.csv` | **Import this one.** All 118 products with **no image columns**: on Adobe Commerce as a Cloud Service with the AEM Assets integration, product images live in AEM Assets and are linked to products by SKU (see *Images in AEM Assets* below). Includes the `brand` attribute (see *Brand attribute*). |
+| `products-brand-update.csv` | Only `sku` and `brand`, to add the brand to products already loaded. |
 | `mpd-product-images.zip` | **Upload to AEM Assets.** The 604 product images (folder `mpd-product-images/`) plus `image-mapping.csv`. |
 | `image-mapping.csv` | One row per image: `file, sku, roles, position, alt_text, product_name`. The values to set in each asset's Commerce metadata. |
 | `images/` | The same 604 images unzipped (600×600 where available), named `<sku>-<n>.jpg`. |
@@ -40,6 +41,18 @@ Commerce Admin → **System → Data Transfer → Import**:
 - **Check Data**, then **Import**
 
 After import, reindex if your instance needs it. The storefront reads products from Catalog Service, which can take a few minutes up to an hour to pick up new products.
+
+## Brand attribute (for a Brand filter)
+
+`products.csv` sets a `brand` attribute on every product through the `additional_attributes` column (`brand=GS Yuasa` for the 117 GS Yuasa batteries, `brand=Lucas` for LL22). `products-brand-update.csv` holds only `sku` and that column, to update products that are already loaded without touching anything else.
+
+Before importing either file:
+
+1. **Stores → Attributes → Product**: open the attribute with code `brand` (create it if missing). If it is a **Dropdown**, add the options **GS Yuasa** and **Lucas** (the import does not create dropdown options); a **Text Field** needs nothing.
+2. **Stores → Attributes → Attribute Set → Default**: make sure `brand` is in the set.
+3. In the attribute's **Storefront Properties**, make it usable in search / filterable, then add **Brand** as a facet in the search settings (**AI Product Discovery**).
+
+Then import `products-brand-update.csv` with **Add/Update**.
 
 ## Images in AEM Assets
 
