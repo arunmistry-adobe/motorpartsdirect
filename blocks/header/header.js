@@ -15,6 +15,9 @@ async function fetchNavFragment() {
   if (!resp.ok) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
+  // Edge Delivery wraps list-item content in <p> when the item holds a nested list
+  // (<li><p><a>Brands</a></p><ul>…</ul></li>); unwrap so published and local fragments match.
+  container.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));
   // relative image paths in the fragment are relative to the fragment itself
   const base = resp.url || window.location.href;
   container.querySelectorAll('img[src]').forEach((img) => {
