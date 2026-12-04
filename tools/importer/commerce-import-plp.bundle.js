@@ -18,15 +18,15 @@ var CustomImportScript = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // tools/importer/commerce-import.js
-  var commerce_import_exports = {};
-  __export(commerce_import_exports, {
-    default: () => commerce_import_default
+  // tools/importer/commerce-import-plp.js
+  var commerce_import_plp_exports = {};
+  __export(commerce_import_plp_exports, {
+    default: () => commerce_import_plp_default
   });
   var SELECTED_PLP_BLOCK = "product-list-page";
   var CATEGORY_FIELD_NAME = "urlPath";
   var CATEGORY_VALUE_OVERRIDES = {
-    "/brandlist/gs-yuasa-0/car-batteries-bats-el": "brandlist/gs-yuasa-0/car-batteries-bats-el"
+    "/brandlist/gs-yuasa-0/car-batteries-bats-el": "car-parts/electrical/car-batteries"
   };
   var PAGE_SIZE = "18";
   var VEHICLE_SEARCH_DEFAULT_HEADING = "Select your vehicle";
@@ -109,7 +109,7 @@ var CustomImportScript = (() => {
       ["pageSize", PAGE_SIZE]
     ], document);
   }
-  var commerce_import_default = {
+  var commerce_import_plp_default = {
     transform({ document, url, html, params }) {
       const main = document.body;
       const sourcePath = getSourcePath(url, params);
@@ -148,5 +148,5 @@ var CustomImportScript = (() => {
       }];
     }
   };
-  return __toCommonJS(commerce_import_exports);
+  return __toCommonJS(commerce_import_plp_exports);
 })();

@@ -22,10 +22,10 @@
 // Commerce block config (Steps 4/5 - see migration-work/commerce-templates.json)
 const SELECTED_PLP_BLOCK = 'product-list-page';
 const CATEGORY_FIELD_NAME = 'urlPath';
-// WARNING: MPD source path, not a real Adobe Commerce category url path. Remap (e.g. 'car-batteries')
-// once MPD's catalog is in Adobe Commerce - the sandbox backend has no MPD categories.
+// Source page path -> Adobe Commerce category url path. The GS Yuasa listing maps to the
+// "Car Parts / Electrical / Car batteries" category created by tools/commerce-catalog.
 const CATEGORY_VALUE_OVERRIDES = {
-  '/brandlist/gs-yuasa-0/car-batteries-bats-el': 'brandlist/gs-yuasa-0/car-batteries-bats-el',
+  '/brandlist/gs-yuasa-0/car-batteries-bats-el': 'car-parts/electrical/car-batteries',
 };
 const PAGE_SIZE = '18';
 
