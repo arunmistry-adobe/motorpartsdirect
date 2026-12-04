@@ -154,8 +154,32 @@ const cols = ['sku', 'store_view_code', 'attribute_set_code', 'product_type', 'c
   'description', 'short_description', 'weight', 'product_online', 'tax_class_name', 'visibility', 'price', 'url_key',
   'meta_title', 'meta_description', 'base_image', 'base_image_label', 'small_image', 'small_image_label',
   'thumbnail_image', 'thumbnail_image_label', 'additional_images', 'qty', 'is_in_stock'];
-fs.writeFileSync(path.join(pkgDir, 'products.csv'), toCsv(rows, cols));
+// products.csv has no image columns: with the AEM Assets integration (Adobe Commerce as a
+// Cloud Service), product images live in AEM Assets and link to products by SKU, so the
+// product import must not carry image files or URLs.
+const imageCols = ['base_image', 'base_image_label', 'small_image', 'small_image_label',
+  'thumbnail_image', 'thumbnail_image_label', 'additional_images'];
+fs.writeFileSync(path.join(pkgDir, 'products.csv'), toCsv(rows, cols.filter((c) => !imageCols.includes(c))));
 fs.writeFileSync(path.join(pkgDir, 'products-image-urls.csv'), toCsv(urlRows, cols));
+
+// Image mapping for AEM Assets: one row per image file with the SKU, Commerce roles and
+// position to set in the asset's Commerce metadata. The first image of a product gets the
+// image, small_image and thumbnail roles; the rest are gallery images.
+const mappingRows = [];
+rows.forEach((r) => {
+  [r.base_image, ...String(r.additional_images || '').split(',')].filter(Boolean).forEach((file, i) => {
+    mappingRows.push({
+      file,
+      sku: r.sku,
+      roles: i === 0 ? 'image,small_image,thumbnail' : '',
+      position: i + 1,
+      alt_text: r.name,
+      product_name: r.name,
+    });
+  });
+});
+fs.writeFileSync(path.join(pkgDir, 'image-mapping.csv'),
+  toCsv(mappingRows, ['file', 'sku', 'roles', 'position', 'alt_text', 'product_name']));
 fs.writeFileSync(path.join(pkgDir, 'specifications.csv'), toCsv(specRows, ['sku', 'attribute', 'value', 'source']));
 fs.writeFileSync(path.join(pkgDir, 'source-reference.csv'),
   toCsv(rows, ['sku', 'name', 'brand', 'price', 'price_inc_vat_on_source', 'is_in_stock', 'categories', 'url_key', 'source_url']));
