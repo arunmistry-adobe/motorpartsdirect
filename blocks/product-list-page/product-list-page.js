@@ -23,6 +23,41 @@ import { getSearchStateFromUrl, applySearchStateToUrl } from './search-url.js';
 import '../../scripts/initializers/search.js';
 import '../../scripts/initializers/wishlist.js';
 
+/**
+ * In a two-column `split` section (e.g. vehicle search beside the listing), show the Facets
+ * container's host element in the section's left column on desktop, below the block there, as
+ * the source site's sidebar does. Below the split breakpoint the host element goes back into the
+ * listing so the mobile "Filters" toggle keeps working. Only the host element moves; the drop-in
+ * renders into it unchanged.
+ * @param {HTMLElement} block the product-list-page block
+ * @param {HTMLElement} $facets Facets host element
+ * @param {HTMLElement} $anchor element the host element sits before inside the listing
+ */
+function placeFacetsInSplitAside(block, $facets, $anchor) {
+  const section = block.closest('.section');
+  const ownWrapper = block.closest('.product-list-page-wrapper');
+  const aside = section?.querySelector(':scope > div:first-child');
+  if (!section || !aside || aside === ownWrapper) return;
+
+  const desktop = window.matchMedia('(min-width: 900px)');
+  const place = () => {
+    // The section's `split` style may be applied after this block decorates (section-metadata).
+    if (desktop.matches && section.classList.contains('split')) {
+      if ($facets.parentElement === aside) return;
+      $facets.classList.add('search__facets--aside');
+      aside.append($facets);
+      block.classList.add('product-list-page--facets-aside');
+    } else if ($facets.parentElement === aside) {
+      $facets.classList.remove('search__facets--aside');
+      $anchor.before($facets);
+      block.classList.remove('product-list-page--facets-aside');
+    }
+  };
+  place();
+  desktop.addEventListener('change', place);
+  new MutationObserver(place).observe(section, { attributes: true, attributeFilter: ['class'] });
+}
+
 export default async function decorate(block) {
   const labels = await fetchPlaceholders();
 
@@ -50,6 +85,7 @@ export default async function decorate(block) {
 
   block.innerHTML = '';
   block.appendChild(fragment);
+  placeFacetsInSplitAside(block, $facets, $productSort);
 
   // Add url path back to the block for enrichment, incase enrichment block is
   // executed after the plp block and block config is not available
