@@ -19,7 +19,7 @@ function hasConsent() {
     return ['accept', 'true', '1', 'yes'].includes(consent.toLowerCase());
   }
   // default: accept (demo site - no CMP required)
-return true;
+  return true;
 }
 
 /**
