@@ -10,7 +10,7 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 | File | Use |
 |---|---|
 | `products.csv` | **Import this one.** All 118 products with **no image columns**: on Adobe Commerce as a Cloud Service with the AEM Assets integration, product images live in AEM Assets and are linked to products by SKU (see *Images in AEM Assets* below). Includes the `brand` attribute (see *Brand attribute*). |
-| `products-brand-update.csv` | Only `sku` and `brand`, to add the brand to products already loaded. |
+| `products-brand-update.csv` | `sku`, `attribute_set_code`, `product_type` (required by the importer even for updates) and `brand`, to add the brand to products already loaded. |
 | `mpd-product-images.zip` | **Upload to AEM Assets.** The 604 product images (folder `mpd-product-images/`) plus `image-mapping.csv`. |
 | `image-mapping.csv` | One row per image: `file, sku, roles, position, alt_text, product_name`. The values to set in each asset's Commerce metadata. |
 | `images/` | The same 604 images unzipped (600×600 where available), named `<sku>-<n>.jpg`. |
