@@ -191,6 +191,97 @@ header .header-search-button img {
   height: 15px;
 }
 
+/* type-ahead results under the search box */
+header .header-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  max-height: min(70vh, 640px);
+  margin-top: 4px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+  background-color: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+}
+
+header .header-search-results[hidden] {
+  display: none;
+}
+
+header .header-search-categories {
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+header .header-search-categories[hidden] {
+  display: none;
+}
+
+header .header-search-section-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
+header .header-search-categories-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header .nav-wrapper .header-search-category {
+  display: flex;
+  gap: 6px;
+  padding: 5px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--header-text);
+  text-decoration: none;
+}
+
+header .nav-wrapper .header-search-category:hover .header-search-category-name {
+  color: var(--header-red);
+  text-decoration: underline;
+}
+
+header .header-search-category-count {
+  color: #767676;
+}
+
+header .header-search-results .product-discovery-product-list__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+header .header-search-results .dropin-product-item-card {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+header .header-search-results .dropin-product-item-card__content .dropin-skeleton-row {
+  height: 1em;
+}
+
+header .nav-wrapper .header-search-results a.header-search-view-all {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
 header .header-tools {
   display: none;
   justify-content: flex-end;
