@@ -10,6 +10,7 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 | File | Use |
 |---|---|
 | `products.csv` | **Import this one.** All 118 products with **no image columns**: on Adobe Commerce as a Cloud Service with the AEM Assets integration, product images live in AEM Assets and are linked to products by SKU (see *Images in AEM Assets* below). Includes the `brand` attribute (see *Brand attribute*). |
+| `products-price-inc-vat.csv` | `sku`, `attribute_set_code`, `product_type` and `price` = MPD's VAT-inclusive price, for stores that enter catalog prices including tax (see *VAT-inclusive prices*). |
 | `products-brand-update.csv` | `sku`, `attribute_set_code`, `product_type` (required by the importer even for updates) and `brand`, to add the brand to products already loaded. |
 | `mpd-product-images.zip` | **Upload to AEM Assets.** The 604 product images (folder `mpd-product-images/`) plus `image-mapping.csv`. |
 | `image-mapping.csv` | One row per image: `file, sku, roles, position, alt_text, product_name`. The values to set in each asset's Commerce metadata. |
@@ -53,6 +54,20 @@ Before importing either file:
 3. In the attribute's **Storefront Properties**, make it usable in search / filterable, then add **Brand** as a facet in the search settings (**AI Product Discovery**).
 
 Then import `products-brand-update.csv` with **Add/Update**.
+
+## VAT-inclusive prices (UK VAT 20%)
+
+`products.csv` loads MPD's **ex-VAT** prices. The storefront's listing and product pages show the price exactly as stored (Catalog Service), so they then show ex-VAT prices while MPD shows prices including VAT. To show MPD's prices everywhere (e.g. £115.99 for GSSMF027), store prices **including** VAT and let Commerce work out the VAT inside them:
+
+1. **Stores → Taxes**: a tax rate `UK VAT 20%` (United Kingdom, post code `*`, 20) and a tax rule using it for **Retail Customer** and **Taxable Goods**.
+2. **Stores → Configuration → Sales → Tax**:
+   - Calculation Settings → **Catalog Prices: Including Tax**; Shipping Prices as preferred.
+   - Default Tax Destination Calculation → Default Country **United Kingdom**.
+   - Price Display Settings and Shopping Cart Display Settings → **Including Tax**; Include Tax In Order Total **Yes**.
+   - Tax Classes → Tax Class for Shipping **Taxable Goods** (VAT on delivery).
+3. Import `products-price-inc-vat.csv` (**Add/Update**): `sku`, `store_view_code`, `attribute_set_code`, `product_type` (required by the importer) and `price` = MPD's VAT-inclusive price (`price_inc_vat_on_source` in `source-reference.csv`). Rebuild it with `node scripts/build-price-update.cjs source-reference.csv products-price-inc-vat.csv`.
+
+Do both: importing the file without setting Catalog Prices to Including Tax adds 20% on top of the VAT-inclusive prices.
 
 ## Images in AEM Assets
 
