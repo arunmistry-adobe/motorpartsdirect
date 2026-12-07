@@ -70,6 +70,10 @@ With the AEM Assets integration, an image appears on a product once its asset ca
 2. Set the Commerce metadata on one product's images by hand (e.g. `GSSMF027`: `gssmf027-1.jpg` … `gssmf027-9.jpg`), publish them to Commerce as the integration requires, and check they appear on that product.
 3. Set the rest in bulk with AEM Assets' metadata import, using `aem-assets-metadata-import.csv`: 604 rows for assets in `/content/dam/mpd/`, in the format of a working AEM Commerce metadata import (`assetPath,commerce:isCommerce,commerce:skus,commerce:roles,commerce:positions`, CRLF line endings, roles separated by `;`, values case-sensitive). Each product's first image gets `image;small_image;thumbnail` and position 1; the others get no roles and positions 2, 3, …. To use another DAM folder, rebuild it with `node scripts/build-aem-metadata-import.cjs image-mapping.csv <dam-folder> aem-assets-metadata-import.csv`.
 
+### Placeholder images
+
+41 products have only MPD's own "NO IMAGE AVAILABLE" picture (MPD has no photo for them). `aem-assets-placeholders-not-for-commerce.csv` sets `commerce:isCommerce` to `no` on those 41 assets (listed in `placeholder-images.txt`), so they drop off their products; import it with AEM Assets' metadata import like the main file. `aem-assets-metadata-import.csv` now leaves them out (563 rows), so a re-run doesn't link them again. Rebuild both with `node scripts/detect-placeholder-images.cjs images images/gs501-1.png /content/dam/mpd aem-assets-placeholders-not-for-commerce.csv placeholder-images.txt` and `node scripts/build-aem-metadata-import.cjs image-mapping.csv /content/dam/mpd aem-assets-metadata-import.csv placeholder-images.txt`.
+
 Files are named `<sku in lower case>-<position>.jpg`; 12 SKUs with characters such as `(`, `)` or `+` keep them in lower case in the file name (e.g. `gsytz7v(wc)-1.jpg`), so match on the `sku` column rather than the file name.
 
 ## Known limitations
