@@ -38,7 +38,7 @@ import {
   vehicleLabel,
   vehicleSkus,
 } from '../../scripts/vehicle.js';
-import { installFitmentScope } from '../../scripts/fitment-scope.js';
+import { installChunkedSearch, installFitmentScope } from '../../scripts/fitment-scope.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -399,6 +399,13 @@ export default async function decorate(block) {
       ? { attribute: fitment?.filterAttribute || 'sku', skus: vehicleSkus(vehicle, fitment) }
       : null));
     document.body.dataset.fitmentScope = mode === 'server-filter' ? 'on' : 'off';
+
+    // client mode loads the whole category: fetch it in small chunks the search service accepts
+    installChunkedSearch(
+      () => document.body.dataset.fitmentChunk === 'on',
+      fitment?.clientChunkSize || 24,
+    );
+    document.body.dataset.fitmentChunk = mode === 'client' ? 'on' : 'off';
 
     if (params.get('debug')) mountDebug(content, mode, vehicle, fitment);
     await mountListing(

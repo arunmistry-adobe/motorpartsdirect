@@ -145,3 +145,58 @@ export function installFitmentScope(getContext) {
     return run(scoped ? request.withVariables(scoped) : original, original, request.variables, scoped);
   };
 }
+
+let chunkInstalled = false;
+
+/**
+ * Client mode helper. The listing asks for the whole category in one page (e.g. 150 products),
+ * but a search service may refuse large pages (and some return an empty result instead of an
+ * error). While isEnabled() is true, a productSearch asking for more than `chunk` products is
+ * sent as several small requests, in parallel, and the answers are merged into the one
+ * response the listing expects. Requests for small pages are passed through untouched.
+ *
+ * @param {() => boolean} isEnabled
+ * @param {number} chunk products per request
+ */
+export function installChunkedSearch(isEnabled, chunk = 24) {
+  if (chunkInstalled) return;
+  chunkInstalled = true;
+  const nativeFetch = window.fetch.bind(window);
+
+  window.fetch = async (input, init) => {
+    let request = null;
+    try {
+      if (isEnabled()) request = parseRequest(input, init);
+    } catch (e) {
+      request = null;
+    }
+    const size = Number(request?.variables?.pageSize);
+    if (!request || !size || size <= chunk) return nativeFetch(input, init);
+
+    const call = (page) => nativeFetch(...request.withVariables({
+      ...request.variables, pageSize: chunk, currentPage: page,
+    }));
+    try {
+      const first = await call(1);
+      const body = await first.clone().json();
+      const result = body?.data?.productSearch;
+      if (!result || body.errors?.length) return first; // let the listing handle it as it normally would
+
+      const total = result.total_count ?? result.items?.length ?? 0;
+      const pagesNeeded = Math.min(Math.ceil(size / chunk), Math.ceil(total / chunk));
+      const more = await Promise.all(Array.from({ length: Math.max(0, pagesNeeded - 1) }, (_, i) => call(i + 2)
+        .then((resp) => resp.json())
+        .catch(() => null)));
+      more.forEach((extra) => result.items.push(...(extra?.data?.productSearch?.items ?? [])));
+      result.page_info = {
+        ...result.page_info,
+        current_page: 1,
+        page_size: size,
+        total_pages: Math.max(1, Math.ceil(total / size)),
+      };
+      return new Response(JSON.stringify(body), { status: first.status, headers: { 'content-type': 'application/json' } });
+    } catch (e) {
+      return nativeFetch(input, init);
+    }
+  };
+}

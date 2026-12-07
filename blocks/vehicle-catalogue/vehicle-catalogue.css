@@ -264,3 +264,13 @@
 .vehicle-catalogue .vc-client-filtered .search__pagination {
   display: none;
 }
+
+/* client mode, desktop: with the filters hidden the products use the full width */
+@media only screen and (min-width: 768px) {
+  .vehicle-catalogue .block.product-list-page.vc-client-filtered .search__wrapper {
+    grid-template-areas:
+      "result-info product-sort"
+      "product-list product-list";
+    grid-template-columns: 1fr auto;
+  }
+}
