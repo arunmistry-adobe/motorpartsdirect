@@ -7,6 +7,7 @@
  *                                     leaf category: the standard product-list-page block,
  *                                     filtered to parts that fit the vehicle
  *   ...&fit=all                       same listing with every part, each tagged fits / doesn't fit
+ *   ...&debug=1                       shows the search requests and their results on the page
  *   /vehicle?reg=HG15CSF              looks the registration up, saves it, then shows the page
  *
  * Authoring: one block on a page (usually /vehicle). Optional config rows:
@@ -221,29 +222,66 @@ function renderBreadcrumb(chain) {
   return nav;
 }
 
-/** Adds a fits / doesn't-fit tag to each product card the listing renders. */
-function tagCards(root, vehicle, fitment) {
+/**
+ * Adds a fits / doesn't-fit tag to each product card the listing renders.
+ * With hideOthers (client mode) cards that don't fit are hidden and the count is corrected.
+ */
+function tagCards(root, vehicle, fitment, hideOthers = false) {
   const labels = { fits: '✔ Fits your vehicle', 'no-fit': '✖ Doesn\'t fit your vehicle' };
   const apply = () => {
+    const shown = new Set(); // a card has several links (image, title): count each card once
     root.querySelectorAll('a[href*="/products/"]').forEach((link) => {
-      const card = link.closest('[class*="product-item-card"], [class*="product-item"], li, article')
+      // the drop-in's card root; its inner parts (…__image-container etc.) are not the card
+      const card = link.closest('.dropin-product-item-card')
+        || link.closest('li, article')
         || link.parentElement;
       if (!card) return;
       const sku = skuFromPath(link.getAttribute('href'));
+      const status = fitmentStatus(sku, vehicle, fitment);
+      // hide the grid item (a wrapping <li>, if any) so no empty gap is left behind
+      const item = card.closest('li');
+      const unit = item && root.contains(item) ? item : card;
+      if (hideOthers) unit.style.display = status === 'fits' ? '' : 'none';
+      if (!hideOthers || status === 'fits') shown.add(card);
       if (card.dataset.fitmentSku === sku) return;
       card.dataset.fitmentSku = sku;
       card.querySelector(':scope > .fitment-tag')?.remove();
-      const status = fitmentStatus(sku, vehicle, fitment);
       if (!labels[status]) return;
-      const tag = el('p', `fitment-tag fitment-tag--${status}`, labels[status]);
-      card.prepend(tag);
+      card.prepend(el('p', `fitment-tag fitment-tag--${status}`, labels[status]));
     });
+    const info = root.querySelector('.search__result-info');
+    if (hideOthers && info && root.querySelector('a[href*="/products/"]')) {
+      const text = `${shown.size} results found.`;
+      if (info.textContent !== text) info.textContent = text;
+    }
   };
   apply();
   new MutationObserver(apply).observe(root, { childList: true, subtree: true });
 }
 
-async function mountListing(container, slugs, commercePath, pageSize, vehicle, fitment, showAll) {
+/** ?debug=1: shows each search request the listing made and what came back. */
+function mountDebug(container, mode, vehicle, fitment) {
+  const box = el('details', 'vc-debug');
+  box.open = true;
+  box.append(el('summary', '', 'Search debug (remove &debug=1 from the URL to hide)'));
+  const pre = el('pre');
+  box.append(pre);
+  const render = () => {
+    pre.textContent = JSON.stringify({
+      mode,
+      vehicle: vehicle.id,
+      fitmentSkus: vehicleSkus(vehicle, fitment),
+      filterAttribute: fitment?.filterAttribute || 'sku',
+      searches: window.__mpdSearchLog || [],
+    }, null, 2);
+  };
+  window.addEventListener('mpd:search', render);
+  render();
+  container.append(box);
+}
+
+async function mountListing(container, slugs, commercePath, pageSize, vehicle, fitment, mode) {
+  const showAll = mode === 'show-all';
   const banner = el('p', 'vc-fit-banner');
   const label = vehicleLabel(vehicle);
   if (showAll) {
@@ -265,8 +303,9 @@ async function mountListing(container, slugs, commercePath, pageSize, vehicle, f
     row.append(el('div', '', key), el('div', '', value));
     plp.append(row);
   });
+  if (mode === 'client') plp.classList.add('vc-client-filtered');
   container.append(plp);
-  tagCards(plp, vehicle, fitment);
+  tagCards(plp, vehicle, fitment, mode === 'client');
   decorateBlock(plp);
   await loadBlock(plp);
 }
@@ -343,6 +382,12 @@ export default async function decorate(block) {
 
   if (isLeaf) {
     const showAll = params.get('fit') === 'all';
+    // 'client' (set filterAttribute to "client" in fitment.json) skips the search filter and
+    // hides non-fitting parts in the browser instead. Fine for a demo-sized catalogue.
+    const clientMode = (fitment?.filterAttribute || 'sku') === 'client';
+    let mode = 'server-filter';
+    if (showAll) mode = 'show-all';
+    else if (clientMode) mode = 'client';
     const root = categories.root?.commercePath || 'car-parts';
     const commercePath = [root, ...chain.map((n) => n.slug)].join('/');
     const content = el('div', 'vc-listing');
@@ -353,9 +398,18 @@ export default async function decorate(block) {
     installFitmentScope(() => (document.body.dataset.fitmentScope === 'on'
       ? { attribute: fitment?.filterAttribute || 'sku', skus: vehicleSkus(vehicle, fitment) }
       : null));
-    document.body.dataset.fitmentScope = showAll ? 'off' : 'on';
+    document.body.dataset.fitmentScope = mode === 'server-filter' ? 'on' : 'off';
 
-    await mountListing(content, chain.map((n) => n.slug), commercePath, pageSize, vehicle, fitment, showAll);
+    if (params.get('debug')) mountDebug(content, mode, vehicle, fitment);
+    await mountListing(
+      content,
+      chain.map((n) => n.slug),
+      commercePath,
+      mode === 'client' ? (fitment?.clientPageSize || 150) : pageSize,
+      vehicle,
+      fitment,
+      mode,
+    );
   } else {
     main.append(renderTiles(chain, children));
     block.append(layout);

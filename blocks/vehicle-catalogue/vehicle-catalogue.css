@@ -239,3 +239,28 @@
 .vehicle-catalogue .vc-message {
   padding: 24px 0;
 }
+
+/* ?debug=1 */
+.vehicle-catalogue .vc-debug {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px dashed #999;
+  background: #f6f6f6;
+  font-size: 12px;
+}
+
+.vehicle-catalogue .vc-debug pre {
+  max-height: 260px;
+  margin: 8px 0 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* client mode: the listing holds every part and hides the ones that don't fit, so the
+   brand / price filters and page links (which describe the full set) are hidden */
+.vehicle-catalogue .vc-client-filtered .search__facets,
+.vehicle-catalogue .vc-client-filtered .search__view-facets,
+.vehicle-catalogue .vc-client-filtered .search__pagination {
+  display: none;
+}
