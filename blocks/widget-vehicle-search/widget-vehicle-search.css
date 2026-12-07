@@ -1,0 +1,361 @@
+/*
+ * Search By Car panel. Values from source computed styles (.vrm-and-banner .vrm-inner).
+ * Mobile (base): collapsible white bar with car icon + chevron.
+ * Desktop: red heading bar, always open.
+ */
+.widget-vehicle-search .widget-vehicle-search-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: var(--color-mpd-white);
+  color: var(--color-mpd-text);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+/* heading */
+.widget-vehicle-search .widget-vehicle-search-heading {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.widget-vehicle-search .widget-vehicle-search-toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--color-mpd-white);
+  color: var(--color-mpd-heading);
+  font-family: var(--heading-font-family);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.widget-vehicle-search .widget-vehicle-search-toggle::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23333' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat center / contain;
+  transition: transform 0.2s ease-in-out;
+}
+
+.widget-vehicle-search .widget-vehicle-search-card.is-open .widget-vehicle-search-toggle::after {
+  transform: rotate(180deg);
+}
+
+.widget-vehicle-search .widget-vehicle-search-toggle:focus-visible {
+  outline: 2px solid var(--color-mpd-navy);
+  outline-offset: -2px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0 10px 0 0;
+}
+
+.widget-vehicle-search .widget-vehicle-search-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* body: collapsed on mobile until opened */
+.widget-vehicle-search .widget-vehicle-search-body {
+  display: none;
+  padding: 8px 12px 12px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-card.is-open .widget-vehicle-search-body {
+  display: block;
+}
+
+.widget-vehicle-search form {
+  margin: 0;
+}
+
+/* registration lookup */
+.widget-vehicle-search .widget-vehicle-search-reg label {
+  display: inline-block;
+  margin: 0 5px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24.2857px;
+  color: var(--color-mpd-text);
+}
+
+.widget-vehicle-search .widget-vehicle-search-plate {
+  display: flex;
+  align-items: stretch;
+  margin: 0 0 12px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-flag {
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 auto;
+  padding: 30px 7px 5px;
+  border-radius: 5px 0 0 5px;
+  background: #0032a3 url('./uk.png') no-repeat 50% 9px / 70% auto;
+  color: rgb(255 255 255 / 95%);
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15.7143px;
+  text-transform: uppercase;
+}
+
+.widget-vehicle-search .widget-vehicle-search-plate input {
+  box-sizing: border-box;
+  flex: 0 1 155px;
+  min-width: 1px;
+  height: auto;
+  margin: 0;
+  padding: 0 13px 0 10px;
+  border: 0;
+  border-radius: 0 5px 5px 0;
+  background-color: #ffdb0b;
+  color: #080309;
+  font-family: regplate, roboto-condensed, 'Arial Narrow', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4286;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.widget-vehicle-search .widget-vehicle-search-plate input:hover {
+  border: 0;
+}
+
+.widget-vehicle-search .widget-vehicle-search-plate input::placeholder {
+  color: #080309;
+  opacity: 1;
+}
+
+.widget-vehicle-search .widget-vehicle-search-plate .button {
+  flex: 0 0 auto;
+  height: auto;
+  margin: 0 0 0 11px;
+  padding: 0 13px;
+  border-radius: 4px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+/* manual lookup */
+.widget-vehicle-search .widget-vehicle-search-label {
+  display: block;
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18.5714px;
+  color: var(--color-mpd-text);
+}
+
+.widget-vehicle-search .widget-vehicle-search-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-make,
+.widget-vehicle-search .widget-vehicle-search-model {
+  grid-column: 1 / -1;
+}
+
+.widget-vehicle-search .widget-vehicle-search-fields select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  padding: 4px 7px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat calc(100% - 12px) 50% / 16px 12px;
+  color: var(--color-mpd-text);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* source hides Sub Model until the chosen model has sub models */
+.widget-vehicle-search .widget-vehicle-search-fields .widget-vehicle-search-submodel:disabled {
+  display: none;
+}
+
+.widget-vehicle-search .widget-vehicle-search-fields select:disabled {
+  background-color: #e9ecef;
+  color: var(--color-mpd-text);
+  opacity: 1;
+  cursor: default;
+}
+
+.widget-vehicle-search .widget-vehicle-search-fields select:focus-visible {
+  outline: 2px solid var(--color-mpd-navy);
+  outline-offset: 0;
+}
+
+.widget-vehicle-search .widget-vehicle-search-actions {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+}
+
+.widget-vehicle-search .widget-vehicle-search-actions .button {
+  flex: 1 1 auto;
+  height: 42px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-error {
+  margin: 8px 0 0;
+  color: var(--color-mpd-red);
+  font-size: 13px;
+  line-height: 18.5714px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-error[hidden] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .widget-vehicle-search .widget-vehicle-search-card {
+    border: 1px solid #dcdcdc;
+    border-top: 0;
+    border-radius: 0;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-toggle {
+    min-height: 0;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--color-mpd-red);
+    border-radius: 3px 3px 0 0;
+    background-color: var(--color-mpd-red);
+    color: var(--color-mpd-white);
+    font-size: 24px;
+    line-height: 28.8px;
+    cursor: default;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-toggle::after {
+    display: none;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-icon {
+    order: 2;
+    width: 24px;
+    height: 24px;
+    margin: 0 0 0 auto;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-body,
+  .widget-vehicle-search .widget-vehicle-search-card.is-open .widget-vehicle-search-body {
+    display: block;
+    padding: 15px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-reg {
+    padding: 15px;
+    border-bottom: 1px solid #dcdcdc;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-plate {
+    margin-bottom: 15px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-flag {
+    padding: 43px 13px 0;
+    background-position: 50% 17px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-plate input {
+    flex: 1 1 0;
+    padding: 0 13px;
+    font-size: 40px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-plate .button {
+    padding: 0 15px;
+    font-size: 30px;
+    line-height: 45px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-fields {
+    row-gap: 8px;
+  }
+
+  .widget-vehicle-search .widget-vehicle-search-actions .button {
+    font-size: 15px;
+    line-height: 22.5px;
+  }
+}
+
+/* saved vehicle (shown instead of the forms once a vehicle has been chosen) */
+.widget-vehicle-search .widget-vehicle-search-saved[hidden],
+.widget-vehicle-search .widget-vehicle-search-forms[hidden] {
+  display: none;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved {
+  padding: 15px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved-id {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 14px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved-reg {
+  padding: 4px 12px;
+  border-radius: 5px;
+  background: #ffdb0b;
+  color: #080309;
+  font-family: regplate, roboto-condensed, 'Arial Narrow', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved-name {
+  font-family: var(--heading-font-family);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.widget-vehicle-search .widget-vehicle-search-saved-actions .button {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+}
