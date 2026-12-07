@@ -27,7 +27,11 @@ export function scopeVariables(variables, ctx) {
   if (!ctx?.attribute) return null;
   if (!filter.some((clause) => clause?.attribute === 'categoryPath')) return null;
   if (filter.some((clause) => clause?.attribute === ctx.attribute)) return null;
-  const values = ctx.skus?.length ? ctx.skus : [NO_MATCH_SKU];
+  // Commerce stores SKUs in their original case, but product URLs (where SKUs are often
+  // copied from) are lowercase. Search both so the filter matches either way.
+  const values = ctx.skus?.length
+    ? [...new Set(ctx.skus.flatMap((sku) => [sku, sku.toLowerCase(), sku.toUpperCase()]))]
+    : [NO_MATCH_SKU];
   return { ...variables, filter: [...filter, { attribute: ctx.attribute, in: values }] };
 }
 
