@@ -62,3 +62,6 @@ No localStorage keys are used by this block. -->
 - **Cart Errors**: Empty cart and out-of-stock item handling
 - **Network Errors**: Graceful handling of network failures with user feedback
 - **Fallback Behavior**: Always falls back to appropriate error states with recovery options
+### MPD: single-country store (UK only)
+
+With Commerce allowing United Kingdom only, the address forms (`AddressForm`, storefront-account) render the country picker disabled (`.dropin-picker__disabled`). `commerce-checkout.css` shows it as plain text under its label; the drop-in keeps the value (`GB`). Gap: `AddressForm` has no slot for the country field (its slots are `AddressFormActions` and `AddressFormInputs`).

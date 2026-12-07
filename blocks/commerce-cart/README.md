@@ -76,3 +76,9 @@ No localStorage keys are used by this block. -->
 - **Configuration Errors**: If `readBlockConfig()` fails, uses default configuration values
 - **Render Errors**: If container rendering fails, the affected section remains empty
 - **Fallback Behavior**: Always falls back to default configuration values for missing or invalid settings
+
+### MPD: single-country store (UK only)
+
+- **Store configuration requirement:** Commerce Admin → Stores → Configuration → General → Country Options: Default Country = United Kingdom, Allow Countries = United Kingdom only (`storeConfig.default_country` = `GB`, `countries` = `[GB]`).
+- **Plain-text country:** with one allowed country, `EstimateShipping` renders the country picker disabled (`.dropin-picker__disabled`). `commerce-cart.css` shows that locked picker as plain text. Gap: `EstimateShipping` has no slots or props for the country picker (storefront-cart 3.4.1).
+- **Cart kept on the basket page:** `EstimateShipping` (3.4.1) first requests the regions of a hard-coded `US`. With US not allowed, Commerce answers `country` with `graphql-no-such-entity`, and the cart's shared error handler treats that as a missing cart and clears the cart-id cookie, so checkout finds no cart and returns to the basket. `scripts/initializers/cart.js` adds an after hook on the Core GraphQL client that answers only that lookup as "no regions". Remove it once the drop-in starts from the store's default country.

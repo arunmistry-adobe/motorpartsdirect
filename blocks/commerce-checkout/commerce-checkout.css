@@ -296,3 +296,19 @@
         margin-top: 0;
     }
 }
+
+/* Single-country store (MPD is UK only): the drop-in locks the country picker
+   (.dropin-picker__disabled) when Commerce allows one country. Show it as plain
+   text under its label rather than a greyed-out dropdown. The drop-in keeps the value. */
+.commerce-checkout .account-address-form__field--country_code .dropin-picker__disabled select.dropin-picker__select {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-neutral-800);
+  cursor: default;
+  opacity: 1;
+  -webkit-text-fill-color: currentcolor;
+}
+
+.commerce-checkout .account-address-form__field--country_code .dropin-picker__disabled svg.dropin-picker__chevronDown {
+  display: none;
+}
