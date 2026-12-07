@@ -344,7 +344,7 @@ async function mountListing(container, aside, slugs, commercePath, pageSize, veh
   if (mode === 'client') plp.classList.add('vc-client-filtered');
   container.append(plp);
   tagCards(plp, vehicle, fitment, mode === 'client');
-  if (mode !== 'client') placeFacetsInAside(plp, aside); // client mode hides the filters instead
+  placeFacetsInAside(plp, aside); // filters under the Categories box, in every view
   decorateBlock(plp);
   await loadBlock(plp);
 }
