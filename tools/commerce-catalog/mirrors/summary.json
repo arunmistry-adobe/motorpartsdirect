@@ -1,0 +1,13 @@
+{
+  "products": 10,
+  "brands": [
+    "Summit",
+    "Trupart"
+  ],
+  "categories": [
+    "Default Category/Car Parts/Body & Trim/Mirrors"
+  ],
+  "images": 10,
+  "inStock": 10,
+  "problems": []
+}
