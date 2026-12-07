@@ -1,7 +1,9 @@
 {
   "root": { "slug": "car-parts", "name": "Car Parts", "commercePath": "car-parts" },
   "children": [
-    { "slug": "body-trim", "name": "Body & Trim" },
+    { "slug": "body-trim", "name": "Body & Trim", "children": [
+      { "slug": "mirrors", "name": "Mirrors" }
+    ] },
     { "slug": "brake-friction", "name": "Brake Friction", "children": [
       { "slug": "brake-pads", "name": "Brake Pads" },
       { "slug": "brake-discs", "name": "Brake Discs" }

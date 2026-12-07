@@ -428,7 +428,10 @@ export default async function decorate(block) {
     if (showAll) mode = 'show-all';
     else if (clientMode) mode = 'client';
     const root = categories.root?.commercePath || 'car-parts';
-    const commercePath = [root, ...chain.map((n) => n.slug)].join('/');
+    // the Commerce category path is root + slugs (car-parts/electrical/car-batteries), unless a
+    // category sets its own "commercePath" in data/categories.json
+    const commercePath = chain[chain.length - 1].commercePath
+      || [root, ...chain.map((n) => n.slug)].join('/');
     const content = el('div', 'vc-listing');
     main.append(content);
     block.append(layout);
