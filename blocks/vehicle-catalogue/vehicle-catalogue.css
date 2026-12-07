@@ -274,3 +274,15 @@
     grid-template-columns: 1fr auto;
   }
 }
+
+/* the listing's filters, moved under the Categories box (desktop) */
+.vehicle-catalogue .vc-aside .search__facets {
+  padding: 4px 16px 16px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  background: var(--color-mpd-white, #fff);
+}
+
+.vehicle-catalogue .vc-aside .search__facets.search__facets--aside {
+  margin-top: 0;
+}

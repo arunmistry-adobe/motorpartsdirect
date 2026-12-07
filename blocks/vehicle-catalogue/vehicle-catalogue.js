@@ -280,7 +280,45 @@ function mountDebug(container, mode, vehicle, fitment) {
   container.append(box);
 }
 
-async function mountListing(container, slugs, commercePath, pageSize, vehicle, fitment, mode) {
+/**
+ * Desktop: shows the listing's filters (Brand, Price...) in the left column, under the
+ * Categories box, and lets the products use the full width. Below 900px they go back into
+ * the listing, so its mobile "Filters" button keeps working. Only the filters' host element
+ * moves, the drop-in renders into it unchanged. This reuses the listing's own
+ * search__facets--aside / product-list-page--facets-aside styles.
+ */
+function placeFacetsInAside(plp, aside) {
+  const desktop = window.matchMedia('(min-width: 900px)');
+  const place = () => {
+    const facets = plp.querySelector('.search__facets') || aside.querySelector('.search__facets');
+    if (!facets) return;
+    if (desktop.matches) {
+      if (facets.parentElement === aside) return;
+      facets.classList.add('search__facets--aside');
+      aside.append(facets);
+      plp.classList.add('product-list-page--facets-aside');
+    } else if (facets.parentElement === aside) {
+      facets.classList.remove('search__facets--aside');
+      plp.querySelector('.search__product-sort')?.before(facets);
+      plp.classList.remove('product-list-page--facets-aside');
+    }
+  };
+  desktop.addEventListener('change', place);
+  if (plp.querySelector('.search__facets')) {
+    place();
+    return;
+  }
+  // the listing builds its markup a moment after loading: move the filters as soon as they exist
+  const observer = new MutationObserver(() => {
+    if (plp.querySelector('.search__facets')) {
+      observer.disconnect();
+      place();
+    }
+  });
+  observer.observe(plp, { childList: true, subtree: true });
+}
+
+async function mountListing(container, aside, slugs, commercePath, pageSize, vehicle, fitment, mode) {
   const showAll = mode === 'show-all';
   const banner = el('p', 'vc-fit-banner');
   const label = vehicleLabel(vehicle);
@@ -306,6 +344,7 @@ async function mountListing(container, slugs, commercePath, pageSize, vehicle, f
   if (mode === 'client') plp.classList.add('vc-client-filtered');
   container.append(plp);
   tagCards(plp, vehicle, fitment, mode === 'client');
+  if (mode !== 'client') placeFacetsInAside(plp, aside); // client mode hides the filters instead
   decorateBlock(plp);
   await loadBlock(plp);
 }
@@ -410,6 +449,7 @@ export default async function decorate(block) {
     if (params.get('debug')) mountDebug(content, mode, vehicle, fitment);
     await mountListing(
       content,
+      aside,
       chain.map((n) => n.slug),
       commercePath,
       mode === 'client' ? (fitment?.clientPageSize || 150) : pageSize,
