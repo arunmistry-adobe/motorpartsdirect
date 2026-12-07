@@ -245,9 +245,9 @@ export default async function decorate(block) {
     })($viewFacets),
 
     // Facets
+    // Facets: SelectedFacets holds the chosen category's "remove" button (renderCategoryButtons)
     provider.render(Facets, {
       slots: {
-        // MPD: holder for the chosen category's "remove" button (see renderCategoryButtons)
         SelectedFacets: (ctx) => {
           categoryHolder = document.createElement('span');
           categoryHolder.className = 'search__selected-category';
