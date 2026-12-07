@@ -265,13 +265,18 @@
   display: none;
 }
 
-/* client mode, desktop: with the filters hidden the products use the full width */
+/* client mode, desktop: with the filters hidden the products use the full width.
+   Every area the listing uses is named, so the hidden filters and page links cannot create
+   stray extra columns (which squeezed the products into fewer columns than "Show all"). */
 @media only screen and (min-width: 768px) {
   .vehicle-catalogue .block.product-list-page.vc-client-filtered .search__wrapper {
     grid-template-areas:
       "result-info product-sort"
-      "product-list product-list";
-    grid-template-columns: 1fr auto;
+      "view-facets view-facets"
+      "facets facets"
+      "product-list product-list"
+      "pagination pagination";
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
