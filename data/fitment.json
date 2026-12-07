@@ -1,11 +1,21 @@
 {
-  "_readme": "DEMO DATA. Replace the REPLACE_ME_* values with real SKUs from your Commerce catalogue (see README). Overlap is fine: a battery can fit several vehicles. A SKU listed under no vehicle shows no fits / doesn't-fit tag.",
+  "_readme": "Demo fitment data: which battery SKUs fit which vehicle. Upper/lower case does not matter.",
   "filterAttribute": "sku",
   "vehicles": {
-    "ford-fiesta-1.0-petrol-2015": { "skus": [["ll22","gssmf027","gsefb027","gsagm027","gsefb005","gssmf075","gssmf100","gssmf096","gssmf012","gssmf063","gsagm115"]] },
-    "volkswagen-golf-mk7-1.6-tdi-diesel-2017": { "skus": ["gsefb027","gsagm027","gsefb005","gssmf075","gssmf100"] },
-    "vauxhall-corsa-1.2-petrol-2019": { "skus": ["gssmf110","gssmf334","gssmf642"] },
-    "bmw-3-series-320d-f30-2.0-diesel-2014": { "skus": ["gsefb027","gsagm027","gsefb005","gssmf075","gssmf100"] },
-    "nissan-qashqai-1.3-petrol-2021": { "skus": ["gsefb096","gsefb100","gssmf019","gssmf335","gsagm020"] }
+    "ford-fiesta-1.0-petrol-2015": {
+      "skus": ["ll22", "gssmf027", "gsefb027", "gsagm027", "gsefb005", "gssmf075", "gssmf100", "gssmf096", "gssmf012", "gssmf063", "gsagm115"]
+    },
+    "volkswagen-golf-mk7-1.6-tdi-diesel-2017": {
+      "skus": ["gsefb027", "gsagm027", "gsefb005", "gssmf075", "gssmf100"]
+    },
+    "vauxhall-corsa-1.2-petrol-2019": {
+      "skus": ["gssmf110", "gssmf334", "gssmf642"]
+    },
+    "bmw-3-series-320d-f30-2.0-diesel-2014": {
+      "skus": ["gsefb027", "gsagm027", "gsefb005", "gssmf075", "gssmf100"]
+    },
+    "nissan-qashqai-1.3-petrol-2021": {
+      "skus": ["gsefb096", "gsefb100", "gssmf019", "gssmf335", "gsagm020"]
+    }
   }
 }
