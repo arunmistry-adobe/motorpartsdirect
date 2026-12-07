@@ -123,8 +123,11 @@ if (typeof window !== 'undefined') {
 
 const upper = (value) => String(value ?? '').trim().toUpperCase();
 
+// Tolerates a nested list (e.g. [["a","b"]] from pasting a JSON array inside the brackets).
+const flatSkus = (list) => [list ?? []].flat(Infinity).map(upper).filter(Boolean);
+
 export function vehicleSkus(vehicle, fitment) {
-  return (fitment?.vehicles?.[vehicle?.id]?.skus ?? []).map(upper);
+  return flatSkus(fitment?.vehicles?.[vehicle?.id]?.skus);
 }
 
 /**
@@ -140,7 +143,7 @@ export function fitmentStatus(sku, vehicle, fitment) {
   if (!wanted || !fitment?.vehicles) return 'unknown';
   if (vehicleSkus(vehicle, fitment).includes(wanted)) return 'fits';
   const mappedElsewhere = Object.values(fitment.vehicles)
-    .some((entry) => (entry.skus ?? []).map(upper).includes(wanted));
+    .some((entry) => flatSkus(entry.skus).includes(wanted));
   return mappedElsewhere ? 'no-fit' : 'unknown';
 }
 
