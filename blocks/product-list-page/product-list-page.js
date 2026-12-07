@@ -23,6 +23,20 @@ import { getSearchStateFromUrl, applySearchStateToUrl } from './search-url.js';
 import '../../scripts/initializers/search.js';
 import '../../scripts/initializers/wishlist.js';
 
+const CATEGORY_FACET = 'categories';
+
+/**
+ * Readable label for a category path, e.g. "towing-travel/leisure-batteries"
+ * -> "Towing travel › Leisure batteries" (same style as the header type-ahead).
+ * @param {string} path category URL path
+ * @returns {string}
+ */
+function categoryLabel(path) {
+  return String(path).split('/')
+    .map((part) => part.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()))
+    .join(' › ');
+}
+
 /**
  * In a two-column `split` section (e.g. vehicle search beside the listing), show the Facets
  * container's host element in the section's left column on desktop, below the block there, as
@@ -92,6 +106,43 @@ export default async function decorate(block) {
   if (config.urlpath) {
     block.dataset.urlpath = config.urlpath;
   }
+
+  // MPD: "remove" button for a chosen category, shown with the drop-in's selected filters
+  // (Facets SelectedFacets slot below). Gap (product-discovery 3.1.3): once a category is
+  // chosen, Commerce returns only its subcategories as buckets, so the chosen category is never
+  // a selected bucket and the drop-in shows no button for it. The slot only re-renders when the
+  // drop-in's selected buckets change, so the button is also refreshed on every search result.
+  let lastSearchRequest = null;
+  let categoryHolder = null;
+  const renderCategoryButtons = () => {
+    if (!categoryHolder) return;
+    const filter = lastSearchRequest?.filter ?? [];
+    const clause = filter.find((f) => f.attribute === CATEGORY_FACET);
+    const values = clause ? [...(clause.in ?? []), clause.eq].filter(Boolean) : [];
+    categoryHolder.replaceChildren();
+    values.forEach((value) => {
+      const label = categoryLabel(value);
+      const slot = document.createElement('span');
+      categoryHolder.append(slot);
+      UI.render(Button, {
+        variant: 'secondary',
+        'aria-label': `Remove Category filter: ${label}`,
+        // label then a small close icon, like the drop-in's own selected-filter buttons
+        children: [label, Icon({ source: 'Close', size: '16' })],
+        onClick: () => {
+          search({
+            ...lastSearchRequest,
+            currentPage: 1,
+            filter: filter.filter((f) => f.attribute !== CATEGORY_FACET),
+          }).catch((e) => console.error('Error clearing the category filter', e));
+        },
+      })(slot);
+    });
+  };
+  events.on('search/result', (payload) => {
+    lastSearchRequest = payload?.request ?? null;
+    renderCategoryButtons();
+  }, { eager: true });
 
   const searchState = getSearchStateFromUrl(new URL(window.location.href));
 
@@ -194,7 +245,17 @@ export default async function decorate(block) {
     })($viewFacets),
 
     // Facets
-    provider.render(Facets, {})($facets),
+    provider.render(Facets, {
+      slots: {
+        // MPD: holder for the chosen category's "remove" button (see renderCategoryButtons)
+        SelectedFacets: (ctx) => {
+          categoryHolder = document.createElement('span');
+          categoryHolder.className = 'search__selected-category';
+          ctx.prependChild(categoryHolder);
+          ctx.onRender(renderCategoryButtons);
+        },
+      },
+    })($facets),
     // Product List
     provider.render(SearchResults, {
       routeProduct: (product) => getProductLink(product.urlKey, product.sku),
