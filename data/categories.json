@@ -1,25 +1,36 @@
 {
-  "root": { "slug": "car-parts", "name": "Car Parts", "commercePath": "car-parts" },
+  "root": {"slug": "car-parts", "name": "Car Parts", "commercePath": "car-parts"},
   "children": [
-    { "slug": "body-trim", "name": "Body & Trim", "children": [
-      { "slug": "mirrors", "name": "Mirrors" }
+    { "slug": "body-trim", "name": "Body & Trim", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/3f8407c3bd191a8013a745f348fed9ca.jpg", "children": [
+      { "slug": "mirrors", "name": "Mirrors", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/81d10582dbdd25325b8e0f565e627431.jpg" }
     ] },
-    { "slug": "brake-friction", "name": "Brake Friction", "children": [
-      { "slug": "brake-pads", "name": "Brake Pads" },
-      { "slug": "brake-discs", "name": "Brake Discs" }
+    { "slug": "brake-friction", "name": "Brake Friction", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/9cd1d78eab0743e0fd2afde0444e5042.jpg", "children": [
+      { "slug": "brake-discs", "name": "Brake Discs", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/98935d8d3dd03ba610be1a1ca0e5d444.jpg" },
+      { "slug": "brake-drums", "name": "Brake Drums", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/f0880120659cee1c17c0b821878831ed.jpg" },
+      { "slug": "brake-fitting-kits", "name": "Brake Fitting Kits", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/5c3a99ec1c369d70047ffbf595343d51.jpg" },
+      { "slug": "brake-pads", "name": "Brake Pads", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/e09deb9584f1d580a935e92f0f176d4b.jpg" },
+      { "slug": "brake-shoes", "name": "Brake Shoes", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/f3239c05e77ebc9f95a0b3155724037a.jpg" }
     ] },
-    { "slug": "cables", "name": "Cables" },
-    { "slug": "clutch-parts", "name": "Clutch Parts" },
-    { "slug": "cooling", "name": "Cooling" },
-    { "slug": "electrical", "name": "Electrical", "children": [
-      { "slug": "car-batteries", "name": "Car Batteries" },
-      { "slug": "alternators", "name": "Alternators" },
-      { "slug": "starter-motors", "name": "Starter Motors" },
-      { "slug": "bulbs", "name": "Bulbs" }
+    { "slug": "cables", "name": "Cables", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/f4466ab2dc5091bcf8e18dbb8c7607db.jpg" },
+    { "slug": "clutch-parts", "name": "Clutch Parts", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/3558a397cd6b9563575007542702fcd3.jpg" },
+    { "slug": "cooling", "name": "Cooling", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/a60d25aa8116156d47a2e9d4912f7f03.jpg" },
+    { "slug": "electrical", "name": "Electrical", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/8f7a4b89562f4908888a7e7a72f86193.jpg", "children": [
+      { "slug": "alternators-dynamos", "name": "Alternators & Dynamos", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/592f7f3466ee95bda92f84dfde015cdd.jpg" },
+      { "slug": "starter-motors", "name": "Starter Motors", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/c3c3fb0a3a54a30502620ce33386a0a1.jpg" },
+      { "slug": "switches-sensors-body-panel", "name": "Switches & Sensors & Body & Panel", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/5bee694ed9b5289557bd0572399817e3.jpg" },
+      { "slug": "car-batteries", "name": "Car Batteries", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/7fba36363408e80d57f4aad3cfbccb47.jpg" }
     ] },
-    { "slug": "engine-parts", "name": "Engine Parts" },
-    { "slug": "exhausts", "name": "Exhausts" },
-    { "slug": "filters-ignition", "name": "Filters & Ignition" },
+    { "slug": "engine-parts", "name": "Engine Parts", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/9169628405fe291dd52f6f4d25202e31.jpg" },
+    { "slug": "exhausts", "name": "Exhausts", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/366e3351e58732b6b4b54af6f2e9a2f6.jpg" },
+    { "slug": "filters-ignition", "name": "Filters & Ignition", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/65b00d65b821f1db112b3dc4bf20e295.jpg" },
+    { "slug": "flexible-mountings", "name": "Flexible Mountings", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/996477df9177aab085dc165e60d094ac.jpg" },
+    { "slug": "fuel-engine-management", "name": "Fuel & Engine Management", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/a33e33e1d3967da240cb4ce584631358.jpg" },
+    { "slug": "hydraulics", "name": "Hydraulics", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/ce7857188882da84c98147bcf60d1fc3.jpg" },
+    { "slug": "lighting", "name": "Lighting", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/b2a5000139bf8bc198e52eb6ff4ed4c9.jpg" },
+    { "slug": "lubricants-fluids", "name": "Lubricants & Fluids", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/ee79076f496a919f4e23173c8880fe14.jpg" },
+    { "slug": "steering-suspension", "name": "Steering & Suspension", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/5535d7254166d4463af78801b8b366e6.jpg" },
+    { "slug": "vehicle-transmission", "name": "Vehicle Transmission", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/1af11c73c4976b62262620dda8c8e028.jpg" },
+    { "slug": "wipers", "name": "Wipers", "image": "https://www.mpdonline.co.uk/userfiles-mpdb/images/categories/188x188/97e04359fc3711c73c9db83e44de9f16.jpg" },
     { "slug": "diesel-parts", "name": "Diesel Parts", "fuel": ["Diesel"] }
   ]
 }

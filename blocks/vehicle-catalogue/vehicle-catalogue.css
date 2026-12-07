@@ -275,3 +275,15 @@
 .vehicle-catalogue .vc-aside .search__facets.search__facets--aside {
   margin-top: 0;
 }
+
+/* category tiles with a picture */
+.vehicle-catalogue .vc-tile-art.has-image {
+  background: var(--color-mpd-white, #fff);
+}
+
+.vehicle-catalogue .vc-tile-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

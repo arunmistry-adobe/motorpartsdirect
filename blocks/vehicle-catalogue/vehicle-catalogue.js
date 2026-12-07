@@ -186,8 +186,28 @@ function renderTiles(chain, children) {
     const li = el('li');
     const link = el('a', 'vc-tile');
     link.href = pageHref([...here, child.slug]);
-    const art = el('span', 'vc-tile-art', child.name.replace(/[^A-Za-z]/g, '').slice(0, 2));
+    const initials = child.name.replace(/[^A-Za-z]/g, '').slice(0, 2);
+    const art = el('span', 'vc-tile-art');
     art.setAttribute('aria-hidden', 'true');
+    if (child.image) {
+      // optional "image" in data/categories.json: a path in this repo or a full URL.
+      // If it can't be loaded, fall back to the letters rather than show a broken picture.
+      const img = el('img');
+      img.src = child.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.width = 249;
+      img.height = 249;
+      img.addEventListener('error', () => {
+        img.remove();
+        art.classList.remove('has-image');
+        art.textContent = initials;
+      });
+      art.classList.add('has-image');
+      art.append(img);
+    } else {
+      art.textContent = initials;
+    }
     link.append(art, el('span', 'vc-tile-name', child.name));
     li.append(link);
     grid.append(li);
