@@ -5,6 +5,10 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 - 117 GS Yuasa car batteries (https://www.mpdonline.co.uk/brandlist/gs-yuasa-0/car-batteries-bats-el, 7 listing pages)
 - 1 Lucas leisure battery, LL22 (https://www.mpdonline.co.uk/product/leisure-batteries-ac9-6/lucas-premium-leisure-battery-ll22/LL22)
 
+Added later, each in its own folder with its own README:
+
+- `mirrors/` (2026-12-07): 10 Trupart and Summit mirror parts for a 2015 Ford Fiesta 1.0 petrol, with VAT-inclusive prices.
+
 ## Files
 
 | File | Use |
