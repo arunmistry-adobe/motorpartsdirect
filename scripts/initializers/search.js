@@ -2,6 +2,10 @@ import { initializers } from '@dropins/tools/initializer.js';
 import { initialize, setEndpoint } from '@dropins/storefront-product-discovery/api.js';
 import { initializeDropin } from './index.js';
 import { CS_FETCH_GRAPHQL, fetchPlaceholders } from '../commerce.js';
+import { installSearchScope } from '../search-scope.js';
+
+// MPD: keep search to MPD's catalog (the sandbox also holds other demos' sample products)
+installSearchScope(() => CS_FETCH_GRAPHQL.endpoint);
 
 await initializeDropin(async () => {
   // Inherit Fetch GraphQL Instance (Catalog Service)

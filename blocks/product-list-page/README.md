@@ -62,3 +62,9 @@ A visibility filter `{ attribute: 'visibility', in: ['Search', 'Catalog, Search'
 
 - **Search API errors**: Initial `search()` calls are wrapped in `.catch()`; errors are logged with `console.error('Error searching for products', e)`. The block does not show an inline error UI; the dropin may show its own state.
 - **Missing payload**: Result count and filter-count updates guard with `payload.result?.totalCount`, `payload.request?.phrase`, and `payload.request.filter.length` where appropriate.
+
+### MPD: search limited to MPD's catalog
+
+The Commerce sandbox also holds other demos' sample products (Adobe merchandise, Qiddiya items). `scripts/search-scope.js` (installed by `scripts/initializers/search.js`) adds `categoryPath in ['car-parts', 'towing-travel']` to Catalog Service `productSearch` requests that have no `categoryPath` or `categories` filter, so the search page and the header type-ahead show MPD products only; the sample products stay in Commerce.
+
+Gap (storefront-product-discovery 3.1.3): no base/hidden filter option; a scope on a facet attribute (brand, categories) shows as a ticked facet and is dropped when unticked (Facets rebuilds facet-attribute clauses); a `categoryPath` clause in the drop-in's request removes the `categories` facet, and Commerce rejects `categoryPath` with `categories`. Hence the scope is added to the outgoing request only. Add a root to `MPD_CATEGORY_ROOTS` when MPD products go under a new top-level category.
