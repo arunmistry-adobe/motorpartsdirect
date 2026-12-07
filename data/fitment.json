@@ -1,0 +1,11 @@
+{
+  "_readme": "DEMO DATA. Replace the REPLACE_ME_* values with real SKUs from your Commerce catalogue (see README). Overlap is fine: a battery can fit several vehicles. A SKU listed under no vehicle shows no fits / doesn't-fit tag.",
+  "filterAttribute": "sku",
+  "vehicles": {
+    "ford-fiesta-1.0-petrol-2015": { "skus": ["REPLACE_ME_1", "REPLACE_ME_2", "REPLACE_ME_3", "REPLACE_ME_4"] },
+    "volkswagen-golf-mk7-1.6-tdi-diesel-2017": { "skus": ["REPLACE_ME_3", "REPLACE_ME_5", "REPLACE_ME_6"] },
+    "vauxhall-corsa-1.2-petrol-2019": { "skus": ["REPLACE_ME_1", "REPLACE_ME_2", "REPLACE_ME_7"] },
+    "bmw-3-series-320d-f30-2.0-diesel-2014": { "skus": ["REPLACE_ME_8", "REPLACE_ME_9"] },
+    "nissan-qashqai-1.3-petrol-2021": { "skus": ["REPLACE_ME_5", "REPLACE_ME_10"] }
+  }
+}

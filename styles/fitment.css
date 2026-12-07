@@ -1,0 +1,125 @@
+/* Fitment tags (listing cards) and badge (product page). Loaded on demand by
+   blocks/vehicle-catalogue and scripts/fitment-badge.js. */
+
+:root {
+  --fitment-fits: #1e7e34;
+  --fitment-fits-bg: #e9f6ec;
+  --fitment-no-fit: #b3261e;
+  --fitment-no-fit-bg: #fdecea;
+  --fitment-unknown: #6b5b00;
+  --fitment-unknown-bg: #fff6d6;
+}
+
+/* listing card tag */
+.fitment-tag {
+  display: block;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.fitment-tag--fits {
+  background: var(--fitment-fits-bg);
+  color: var(--fitment-fits);
+}
+
+.fitment-tag--no-fit {
+  background: var(--fitment-no-fit-bg);
+  color: var(--fitment-no-fit);
+}
+
+/* product page */
+.fitment-holder {
+  margin: 12px 0;
+}
+
+.fitment-badge {
+  padding: 10px 14px;
+  border-left: 4px solid currentcolor;
+  border-radius: 4px;
+}
+
+.fitment-badge--fits {
+  background: var(--fitment-fits-bg);
+  color: var(--fitment-fits);
+}
+
+.fitment-badge--no-fit {
+  background: var(--fitment-no-fit-bg);
+  color: var(--fitment-no-fit);
+}
+
+.fitment-badge--unknown {
+  background: var(--fitment-unknown-bg);
+  color: var(--fitment-unknown);
+}
+
+.fitment-badge p {
+  margin: 0;
+}
+
+.fitment-badge-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fitment-badge-detail {
+  color: var(--color-mpd-text, #333);
+  font-size: 14px;
+}
+
+.fitment-badge-change {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--color-mpd-text, #333);
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.fitment-check {
+  padding: 10px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+}
+
+.fitment-check-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.fitment-check-row {
+  display: flex;
+  gap: 8px;
+}
+
+.fitment-check-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: #ffdb0b;
+  color: #080309;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.fitment-check-row input::placeholder {
+  color: #080309;
+  opacity: 1;
+}
+
+.fitment-check-error {
+  margin: 6px 0 0;
+  color: var(--fitment-no-fit);
+  font-size: 13px;
+}
+
+.fitment-check-error[hidden] {
+  display: none;
+}

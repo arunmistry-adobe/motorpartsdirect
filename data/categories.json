@@ -1,0 +1,23 @@
+{
+  "root": { "slug": "car-parts", "name": "Car Parts", "commercePath": "car-parts" },
+  "children": [
+    { "slug": "body-trim", "name": "Body & Trim" },
+    { "slug": "brake-friction", "name": "Brake Friction", "children": [
+      { "slug": "brake-pads", "name": "Brake Pads" },
+      { "slug": "brake-discs", "name": "Brake Discs" }
+    ] },
+    { "slug": "cables", "name": "Cables" },
+    { "slug": "clutch-parts", "name": "Clutch Parts" },
+    { "slug": "cooling", "name": "Cooling" },
+    { "slug": "electrical", "name": "Electrical", "children": [
+      { "slug": "car-batteries", "name": "Car Batteries" },
+      { "slug": "alternators", "name": "Alternators" },
+      { "slug": "starter-motors", "name": "Starter Motors" },
+      { "slug": "bulbs", "name": "Bulbs" }
+    ] },
+    { "slug": "engine-parts", "name": "Engine Parts" },
+    { "slug": "exhausts", "name": "Exhausts" },
+    { "slug": "filters-ignition", "name": "Filters & Ignition" },
+    { "slug": "diesel-parts", "name": "Diesel Parts", "fuel": ["Diesel"] }
+  ]
+}
