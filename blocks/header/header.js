@@ -1,5 +1,13 @@
 import { events } from '@dropins/tools/event-bus.js';
+import * as authApi from '@dropins/storefront-auth/api.js';
 import renderSellerAssistedBuyingBanner from './renderSellerAssistedBuyingBanner.js';
+import {
+  CUSTOMER_ACCOUNT_PATH,
+  CUSTOMER_LOGIN_PATH,
+  CUSTOMER_PATH,
+  checkIsAuthenticated,
+  rootLink,
+} from '../../scripts/commerce.js';
 
 // media query match that indicates desktop width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -362,6 +370,65 @@ function buildTools(section) {
   return list;
 }
 
+const CUSTOMER_CREATE_PATH = `${CUSTOMER_PATH}/create`;
+
+/**
+ * Commerce hook: swaps the account links for the shopper's sign-in state.
+ * Signed out: the authored links (Log In, Register). Signed in: Log In becomes
+ * My Account and Register becomes Log Out (revokes the customer token).
+ * @param {HTMLElement} root header element holding the desktop and mobile links
+ */
+function wireAccountLinks(root) {
+  const pathOf = (a) => {
+    try {
+      return new URL(a.getAttribute('href'), window.location.href).pathname.replace(/\/$/, '');
+    } catch (e) {
+      return '';
+    }
+  };
+  const links = [...root.querySelectorAll('a[href]')]
+    .map((a) => ({ a, path: pathOf(a) }))
+    .filter(({ path }) => path === CUSTOMER_LOGIN_PATH || path === CUSTOMER_CREATE_PATH)
+    .map(({ a, path }) => {
+      a.dataset.authLabel = a.textContent;
+      a.dataset.authHref = a.getAttribute('href');
+      return { a, isLogin: path === CUSTOMER_LOGIN_PATH };
+    });
+  if (!links.length) return;
+
+  const apply = (signedIn) => {
+    links.forEach(({ a, isLogin }) => {
+      if (!signedIn) {
+        a.textContent = a.dataset.authLabel;
+        a.href = a.dataset.authHref;
+        delete a.dataset.authLogout;
+      } else if (isLogin) {
+        a.textContent = 'My Account';
+        a.href = rootLink(CUSTOMER_ACCOUNT_PATH);
+        delete a.dataset.authLogout;
+      } else {
+        a.textContent = 'Log Out';
+        a.href = rootLink('/');
+        a.dataset.authLogout = 'true';
+      }
+    });
+  };
+
+  root.addEventListener('click', async (e) => {
+    const logout = e.target.closest('a[data-auth-logout]');
+    if (!logout) return;
+    e.preventDefault();
+    try {
+      await authApi.revokeCustomerToken();
+    } finally {
+      window.location.href = rootLink('/');
+    }
+  });
+
+  apply(checkIsAuthenticated());
+  events.on('authenticated', (signedIn) => apply(!!signedIn), { eager: true });
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
@@ -640,6 +707,7 @@ export default async function decorate(block) {
     usp,
   ]);
   block.append(wrapper);
+  wireAccountLinks(wrapper);
   rotateUsp(usp.querySelector('.header-usp-list'));
 
   const {
