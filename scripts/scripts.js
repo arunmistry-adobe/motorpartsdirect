@@ -243,6 +243,10 @@ async function loadLazy(doc) {
   const main = doc.querySelector('main');
   await loadSections(main);
 
+  if (document.querySelector('.product-details')) {
+  import('./fitment-badge.js').then((m) => m.default()).catch((e) => console.warn('Fitment badge unavailable', e));
+}
+
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
