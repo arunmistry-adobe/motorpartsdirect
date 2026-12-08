@@ -5,6 +5,9 @@
 
 .hero {
   position: relative;
+  /* Keep the picture (z-index: -1) inside the hero. Without this it is painted behind the
+     section's white background and the banner looks empty. */
+  isolation: isolate;
   padding: 40px 24px;
   min-height: 300px;
 }
