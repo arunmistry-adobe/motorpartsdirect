@@ -1,0 +1,27 @@
+# Motor Parts Direct
+
+> Motor Parts Direct (MPD) is a UK supplier of car parts, accessories, tools and garage equipment, with branches nationwide and click and collect. This storefront lets a customer enter a vehicle registration and see only the parts that fit that vehicle.
+
+This is a demonstration storefront. Vehicle lookups, fitment data and the product range shown are sample data, so do not rely on them to decide whether a part fits a real vehicle. Prices and stock change; confirm both on the product page.
+
+How to find the right part:
+- Choose a vehicle by registration number, or by make, model and engine. The site remembers the vehicle while the customer browses.
+- Category pages then list only the parts that fit that vehicle by default, and products are marked as fitting or not fitting where fitment is known. A customer can choose to see all parts instead.
+- Product pages show the price and whether the part fits the chosen vehicle.
+
+## Shop by vehicle
+
+- [Find parts for your vehicle](https://main--motorpartsdirect--arunmistry-adobe.aem.live/vehicle): Enter a registration to see the categories and parts that suit that vehicle, such as car batteries and mirrors.
+
+## Browse
+
+- [Home](https://main--motorpartsdirect--arunmistry-adobe.aem.live/): Search by registration, best sellers and the main departments.
+- [Car batteries](https://main--motorpartsdirect--arunmistry-adobe.aem.live/brandlist/gs-yuasa-0/car-batteries-bats-el): GS Yuasa car batteries, with brand and price filters.
+
+## Accounts
+
+- [Log in](https://main--motorpartsdirect--arunmistry-adobe.aem.live/customer/login): Customers and trade accounts sign in here.
+
+## Optional
+
+- [Sitemap](https://main--motorpartsdirect--arunmistry-adobe.aem.live/sitemap.xml): The pages search engines can discover.
