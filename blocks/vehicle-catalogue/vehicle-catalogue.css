@@ -84,7 +84,39 @@
 /* categories */
 .vehicle-catalogue .vc-aside {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* stay as wide as the column; don't grow to the content */
   gap: 16px;
+}
+
+/* "Change vehicle" search box in the 300px desktop column: smaller plate and heading so it fits
+   (the widget's desktop sizes are for the full-width home page; phones keep the widget's own) */
+@media (min-width: 900px) {
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-toggle {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-reg,
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-body {
+    padding: 12px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-flag {
+    padding-inline: 8px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-plate input {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 22px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-plate .button {
+    margin-left: 8px;
+    padding: 0 10px;
+    font-size: 18px;
+    line-height: 30px;
+  }
 }
 
 .vehicle-catalogue .vc-categories {
@@ -116,15 +148,6 @@
   padding: 12px 16px;
   color: var(--color-mpd-text, #333);
   text-decoration: none;
-}
-
-.vehicle-catalogue .vc-categories a:hover {
-  background: #f5f5f5;
-}
-
-.vehicle-catalogue .vc-categories .is-current a {
-  font-weight: 700;
-  color: var(--color-mpd-red, #d0021b);
 }
 
 .vehicle-catalogue .vc-categories-back a {
@@ -230,6 +253,17 @@
   font-weight: 400;
 }
 
+/* after the other link rules (stylelint no-descending-specificity); both already win on
+   specificity, so their position does not change how the links look */
+.vehicle-catalogue .vc-categories a:hover {
+  background: #f5f5f5;
+}
+
+.vehicle-catalogue .vc-categories .is-current a {
+  font-weight: 700;
+  color: var(--color-mpd-red, #d0021b);
+}
+
 /* no vehicle yet */
 .vehicle-catalogue .vc-prompt {
   max-width: 560px;
@@ -254,7 +288,7 @@
   margin: 8px 0 0;
   overflow: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* client mode: the page loads every part and hides the ones that don't fit, so there is one
