@@ -84,7 +84,39 @@
 /* categories */
 .vehicle-catalogue .vc-aside {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* stay as wide as the column; don't grow to the content */
   gap: 16px;
+}
+
+/* "Change vehicle" search box in the 300px desktop column: smaller plate and heading so it fits
+   (the widget's desktop sizes are for the full-width home page; phones keep the widget's own) */
+@media (min-width: 900px) {
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-toggle {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-reg,
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-body {
+    padding: 12px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-flag {
+    padding-inline: 8px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-plate input {
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 22px;
+  }
+
+  .vehicle-catalogue .vc-vehicle-change .widget-vehicle-search-plate .button {
+    margin-left: 8px;
+    padding: 0 10px;
+    font-size: 18px;
+    line-height: 30px;
+  }
 }
 
 .vehicle-catalogue .vc-categories {
