@@ -72,3 +72,7 @@ Gap (storefront-product-discovery 3.1.3): no base/hidden filter option; a scope 
 ### MPD: remove button for a chosen category
 
 Once a category is chosen on the search page (Category facet or a header type-ahead category link), Commerce returns only its subcategories as `categories` buckets, so the chosen category is never a selected bucket and the drop-in shows no "remove" button or "Clear all" for it (gap, product-discovery 3.1.3). The block prepends a holder to the Facets `SelectedFacets` slot and renders a drop-in `Button` per `categories` value of the current request (label then a 16px close icon, like the drop-in's own buttons). Clicking it calls `search()` with the same request minus the `categories` clause. The slot only re-renders when the selected buckets change, so the buttons are also refreshed on every `search/result`.
+
+### MPD: readable category filter labels
+
+Live Search returns `categories` facet buckets (`CategoryView`) titled with the category URL path (`car-parts/body-trim/mirrors`), which the drop-in shows as is. The Facets `FacetBucketLabel` slot replaces the label of `CategoryView` buckets only with a readable name and the same count (`Car parts › Body trim › Mirrors (10)`, same style as the header type-ahead); the filter value stays the path. Brand, Price and other facets keep the drop-in's labels.
