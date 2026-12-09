@@ -4,7 +4,8 @@
   "vehicles": {
     "ford-fiesta-1.0-petrol-2015": {
       "skus": ["ll22", "gssmf027", "gsefb027", "gsagm027", "gsefb005", "gssmf075", "gssmf100", "gssmf096", "gssmf012", "gssmf063", "gsagm115",
-        "sumsrg-958", "trumg3969", "trumg3966", "trumc3966", "trumc3967", "trumsp3966", "trumsp3967", "trumm4029", "trumm4002", "trumm4003"]
+        "sumsrg-958", "trumg3969", "trumg3966", "trumc3966", "trumc3967", "trumsp3966", "trumsp3967", "trumm4029", "trumm4002", "trumm4003",
+        "tot213978", "adm52111", "adf122505", "adbp220117"]
     },
     "volkswagen-golf-mk7-1.6-tdi-diesel-2017": {
       "skus": ["gsefb027", "gsagm027", "gsefb005", "gssmf075", "gssmf100"]
