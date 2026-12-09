@@ -52,3 +52,9 @@ No events are emitted by this block. -->
 - **Configuration Errors**: If `readBlockConfig()` fails, uses default minified view setting
 - **Render Errors**: If the Addresses container fails to render, the block content remains empty
 - **Fallback Behavior**: Always falls back to full view mode if configuration is invalid
+
+### MPD: saving an address in a single-country store
+
+With Commerce allowing one country (MPD: United Kingdom only), the storefront-account `AddressForm` renders the Country picker `disabled`, and on save it reads the form with `new FormData(form)`, which skips disabled controls. The address was then sent with `country_code: ""`, and Commerce rejected it: "invalid input value at `$input.country_code`: found JSON string for GraphQL type `CountryCodeEnum`" (company and customer addresses on /customer/address).
+
+`scripts/address-form-country.js` (installed from `scripts/initializers/account.js`) adds a hidden `countryCode` input with the locked picker's value just before the form is read (capture-phase `submit`/`click`, which runs before the form's own handlers). It does nothing while the picker is enabled. Gap: the drop-in has no prop or slot for the country value on save.
