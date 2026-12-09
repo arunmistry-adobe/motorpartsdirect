@@ -15,7 +15,9 @@ const cache = {};
 async function loadJson(path) {
   if (!cache[path]) {
     const base = window.hlx?.codeBasePath || '';
-    cache[path] = fetch(`${base}${path}`)
+    // 'no-cache': always check with the server for a newer copy (a quick 304 when unchanged),
+    // instead of reusing the browser's copy for up to max-age (2h), so fitment edits show at once
+    cache[path] = fetch(`${base}${path}`, { cache: 'no-cache' })
       .then((resp) => {
         if (!resp.ok) throw new Error(`${path} ${resp.status}`);
         return resp.json();
