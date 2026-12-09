@@ -8,6 +8,7 @@ Scraped from https://www.mpdonline.co.uk/ on 2026-12-03:
 Added later, each in its own folder with its own README:
 
 - `mirrors/` (2026-12-07): 10 Trupart and Summit mirror parts for a 2015 Ford Fiesta 1.0 petrol, with VAT-inclusive prices.
+- `ford/` (2026-12-09): 4 Total and Blueprint service parts (oil, oil filter, cabin filter, air filter) in a new Car Parts › Ford category.
 
 ## Files
 

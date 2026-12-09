@@ -1,0 +1,5 @@
+{
+  "category": "Car Parts/Ford",
+  "brandBySkuPrefix": { "TOT": "Total", "ADM": "Blueprint", "ADF": "Blueprint", "ADBP": "Blueprint" },
+  "brandInName": true
+}

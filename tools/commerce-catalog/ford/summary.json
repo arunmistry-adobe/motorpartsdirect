@@ -1,0 +1,13 @@
+{
+  "products": 4,
+  "brands": [
+    "Total",
+    "Blueprint"
+  ],
+  "categories": [
+    "Default Category/Car Parts/Ford"
+  ],
+  "images": 13,
+  "inStock": 4,
+  "problems": []
+}
