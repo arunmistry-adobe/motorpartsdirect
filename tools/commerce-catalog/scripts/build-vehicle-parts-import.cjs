@@ -2,6 +2,13 @@
 // Build a Commerce product import package from scraped MPD vehicle-part pages
 // (scrape-vehicle-parts.cjs output), in the same format as the battery package.
 // Usage: node build-vehicle-parts-import.cjs <products.json> <packageDir> [placeholder-image]
+//   [overrides.json]
+// overrides.json (optional, all keys optional):
+//   { "category": "Car Parts/Ford",              put every product in this category instead of
+//                                                 the MPD breadcrumb (under Default Category)
+//     "brandBySkuPrefix": { "TOT": "Total" },    brand from the SKU's prefix (longest match), for
+//                                                 pages whose name does not start with the brand
+//     "brandInName": true }                      prefix the brand to names that lack it
 // Writes into packageDir: products.csv, image-mapping.csv, source-reference.csv, images/,
 // summary.json. Run build-aem-metadata-import.cjs on image-mapping.csv afterwards.
 //
@@ -18,8 +25,11 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
-const [productsFile, pkgDir, placeholder] = process.argv.slice(2);
+const [productsFile, pkgDir, placeholder, overridesFile] = process.argv.slice(2);
 const products = JSON.parse(fs.readFileSync(productsFile, 'utf8'));
+const overrides = overridesFile ? JSON.parse(fs.readFileSync(overridesFile, 'utf8')) : {};
+const brandPrefixes = Object.keys(overrides.brandBySkuPrefix || {})
+  .sort((a, b) => b.length - a.length);
 fs.mkdirSync(path.join(pkgDir, 'images'), { recursive: true });
 
 const csvCell = (v) => {
@@ -42,17 +52,21 @@ const categories = new Set();
 products.forEach((p) => {
   if (p.error) { problems.push({ url: p.url, problem: p.error }); return; }
   const sku = new URL(p.url).pathname.split('/').filter(Boolean).pop().toUpperCase();
-  const name = (p.title || '').trim();
-  const brand = name.split(/\s+/)[0] || '';
+  const sourceName = (p.title || '').trim();
+  const prefix = brandPrefixes.find((pre) => sku.startsWith(pre.toUpperCase()));
+  const brand = prefix ? overrides.brandBySkuPrefix[prefix] : (sourceName.split(/\s+/)[0] || '');
+  const hasBrand = sourceName.toUpperCase().startsWith(brand.toUpperCase());
+  const name = overrides.brandInName && brand && !hasBrand ? `${brand} ${sourceName}` : sourceName;
   const inc = money(p.priceIncVat);
   const ex = money(p.priceExVat);
   if (inc === null) problems.push({ sku, problem: 'no price' });
   if (inc !== null && ex !== null && Math.abs(inc / 1.2 - ex) > 0.02) problems.push({ sku, problem: `price ${inc} is not ${ex} + 20%` });
 
   // Category: MPD breadcrumb without the product, under Car Parts (shown as "..." on the page).
-  const crumbs = (p.breadcrumb || []).filter((c) => c.toUpperCase() !== name.toUpperCase());
+  const crumbs = (p.breadcrumb || []).filter((c) => c.toUpperCase() !== sourceName.toUpperCase());
   if (crumbs[0] !== 'Car Parts') crumbs.unshift('Car Parts');
-  const category = ['Default Category', ...crumbs].join('/');
+  const categoryPath = overrides.category ? overrides.category.split('/') : crumbs;
+  const category = ['Default Category', ...categoryPath].join('/');
   categories.add(category);
 
   // Description from the fitment details.
@@ -64,6 +78,8 @@ products.forEach((p) => {
     `<p>${esc(name)}${partDescription ? ` &ndash; ${esc(partDescription)}` : ''}.</p>`,
     p.fitsVehicle ? `<p><strong>Fits:</strong> ${esc(p.fitsVehicle)}</p>` : '',
     tableRows ? `<table><tbody>${tableRows}</tbody></table>` : '',
+    // pages without fitment details (not vehicle-scoped): say where MPD lists the part
+    !tableRows && crumbs.length ? `<p>${esc(crumbs.join(' › '))}. Product code ${esc(sku)}.</p>` : '',
   ].join('');
   const shortDescription = [partDescription || name, ...notes].join(', ');
 
