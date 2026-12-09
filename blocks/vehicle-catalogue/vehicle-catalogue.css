@@ -150,15 +150,6 @@
   text-decoration: none;
 }
 
-.vehicle-catalogue .vc-categories a:hover {
-  background: #f5f5f5;
-}
-
-.vehicle-catalogue .vc-categories .is-current a {
-  font-weight: 700;
-  color: var(--color-mpd-red, #d0021b);
-}
-
 .vehicle-catalogue .vc-categories-back a {
   font-weight: 700;
 }
@@ -262,6 +253,17 @@
   font-weight: 400;
 }
 
+/* after the other link rules (stylelint no-descending-specificity); both already win on
+   specificity, so their position does not change how the links look */
+.vehicle-catalogue .vc-categories a:hover {
+  background: #f5f5f5;
+}
+
+.vehicle-catalogue .vc-categories .is-current a {
+  font-weight: 700;
+  color: var(--color-mpd-red, #d0021b);
+}
+
 /* no vehicle yet */
 .vehicle-catalogue .vc-prompt {
   max-width: 560px;
@@ -286,7 +288,7 @@
   margin: 8px 0 0;
   overflow: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* client mode: the page loads every part and hides the ones that don't fit, so there is one
