@@ -7,6 +7,10 @@ import {
 } from '@dropins/storefront-account/api.js';
 import { initializeDropin } from './index.js';
 import { CORE_FETCH_GRAPHQL, checkIsAuthenticated, fetchPlaceholders } from '../commerce.js';
+import keepLockedCountryOnSave from '../address-form-country.js';
+
+// MPD (UK only): keep the locked Country when an address form is saved
+keepLockedCountryOnSave();
 
 await initializeDropin(async () => {
   // Set Fetch GraphQL (Core)
