@@ -245,7 +245,8 @@ export default async function decorate(block) {
     })($viewFacets),
 
     // Facets
-    // Facets: SelectedFacets holds the chosen category's "remove" button (renderCategoryButtons)
+    // Facets: SelectedFacets holds the chosen category's "remove" button (renderCategoryButtons);
+    // FacetBucketLabel shows category options as readable names instead of raw URL paths.
     provider.render(Facets, {
       slots: {
         SelectedFacets: (ctx) => {
@@ -253,6 +254,17 @@ export default async function decorate(block) {
           categoryHolder.className = 'search__selected-category';
           ctx.prependChild(categoryHolder);
           ctx.onRender(renderCategoryButtons);
+        },
+        FacetBucketLabel: (ctx) => {
+          if (ctx.data?.__typename !== 'CategoryView') return; // Brand, Price etc. keep their labels
+          const label = document.createElement('span');
+          // replaceWith: the native label is one text run of the raw category path and count
+          // ("car-parts/body-trim (10)"); showing a readable name means replacing that text,
+          // which nodes added next to it can't do.
+          ctx.replaceWith(label);
+          ctx.onRender(({ data }) => {
+            label.textContent = `${categoryLabel(data.title)}${data.count ? ` (${data.count})` : ''}`;
+          });
         },
       },
     })($facets),
